@@ -231,11 +231,11 @@
       "nav.home": "الرئيسية",
       "nav.find": "البحث عن قطع",
       "nav.browse": "تصفح القطع",
-      "nav.enquiry": "قائمة الاستفسار",
+      "nav.enquiry": "الاستفسارات",
       "nav.catalogues": "الكتالوجات",
       "nav.products": "المنتجات",
       "nav.about": "من نحن",
-      "nav.faq": "الأسئلة الشائعة",
+      "nav.faq": "الأسئلة",
       "nav.contact": "اتصل بنا",
       "header.whatsapp": "واتساب",
       /* hero */
