@@ -84,6 +84,234 @@
     });
   }
 
+  /* ---------- enquiry list (Request a Quotation) ---------- */
+  /* No backend: the list lives in localStorage and is sent as one
+     prefilled WhatsApp message or one email (mailto). */
+  var ENQ_KEY = "xks-enquiry-list";
+  var ENQ_EMAIL = "shawnxksautoparts@gmail.com";
+  var enquiryStore = null;
+
+  function enqEsc(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function enqLoad() {
+    if (enquiryStore) return enquiryStore;
+    var list = [];
+    try {
+      var raw = window.localStorage.getItem(ENQ_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) list = parsed;
+      }
+    } catch (e) { list = []; }
+    enquiryStore = list;
+    return list;
+  }
+  function enqSave() {
+    try { window.localStorage.setItem(ENQ_KEY, JSON.stringify(enquiryStore || [])); } catch (e) {}
+  }
+  function enqKey(item) {
+    if (item.oe) return "oe:" + item.oe.trim().toUpperCase();
+    return "ref:" + (item.ref || "");
+  }
+  function enqAdd(item) {
+    var list = enqLoad();
+    var key = enqKey(item);
+    for (var i = 0; i < list.length; i++) {
+      if (enqKey(list[i]) === key) return false;
+    }
+    item.qty = 1;
+    list.push(item);
+    enqSave();
+    renderEnquiry();
+    return true;
+  }
+  function enqField(id) {
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : "";
+  }
+  function enqMessage() {
+    var list = enqLoad();
+    var lines = ["Hello, I would like a quotation for the following parts:"];
+    list.forEach(function (item, idx) {
+      var label = item.oe ? "OE " + item.oe : "Catalogue ref " + item.ref;
+      var desc = item.type || item.note || "";
+      var line = (idx + 1) + ". " + label;
+      if (desc) line += " — " + desc;
+      if (item.brand) line += " (" + item.brand + ")";
+      if (item.model) line += " — Model code: " + item.model;
+      line += " — Qty: " + (item.qty || 1);
+      lines.push(line);
+    });
+    var name = enqField("enqName");
+    var model = enqField("enqModel");
+    var note = enqField("enqNote");
+    if (name) lines.push("Name: " + name);
+    if (model) lines.push("Car model: " + model);
+    if (note) lines.push("Note: " + note);
+    lines.push("Please send me your prices. Thank you!");
+    return lines.join("\n");
+  }
+  function syncCardButtons() {
+    var g = document.getElementById("partsGrid");
+    if (!g) return;
+    var keys = {};
+    enqLoad().forEach(function (item) { keys[enqKey(item)] = true; });
+    var btns = g.querySelectorAll(".enq-add");
+    btns.forEach(function (b) {
+      var added = !!keys[b.getAttribute("data-key")];
+      b.disabled = added;
+      b.textContent = added ? "Added ✓" : "+ Enquiry List";
+    });
+  }
+  function renderEnquiry() {
+    var list = enqLoad();
+    var wrap = document.getElementById("enquiryList");
+    var emptyEl = document.getElementById("enquiryEmpty");
+    var countEl = document.getElementById("enqCount");
+    if (countEl) countEl.textContent = String(list.length);
+    var waBtn = document.getElementById("sendWa");
+    var mailBtn = document.getElementById("sendEmail");
+    if (waBtn) waBtn.disabled = list.length === 0;
+    if (mailBtn) mailBtn.disabled = list.length === 0;
+    if (!wrap) return;
+    if (list.length === 0) {
+      wrap.innerHTML = "";
+      if (emptyEl) emptyEl.hidden = false;
+      return;
+    }
+    if (emptyEl) emptyEl.hidden = true;
+    var html = "";
+    list.forEach(function (item, idx) {
+      var label = item.oe ? "OE " + item.oe : "Catalogue ref " + item.ref;
+      var desc = item.type || item.note || "Part";
+      var sub = desc + (item.brand ? " · " + item.brand : "");
+      if (item.model) sub += " · Model code: " + item.model;
+      html += '<div class="enq-row" data-key="' + enqEsc(enqKey(item)) + '">';
+      html += '<div class="enq-main"><strong>' + (idx + 1) + ". " + enqEsc(label) + "</strong><span>" + enqEsc(sub) + "</span></div>";
+      html += '<label class="enq-qty">Qty <input type="number" min="1" max="999" value="' + (item.qty || 1) + '" aria-label="Quantity"></label>';
+      html += '<button class="enq-remove" type="button">Remove</button>';
+      html += "</div>";
+    });
+    wrap.innerHTML = html;
+    syncCardButtons();
+  }
+
+  /* Enquiry list: remove / change quantity (event delegation). */
+  var enqListEl = document.getElementById("enquiryList");
+  if (enqListEl) {
+    enqListEl.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest(".enq-remove") : null;
+      if (!btn) return;
+      var row = btn.closest(".enq-row");
+      if (!row) return;
+      var key = row.getAttribute("data-key");
+      enquiryStore = enqLoad().filter(function (item) { return enqKey(item) !== key; });
+      enqSave();
+      renderEnquiry();
+    });
+    enqListEl.addEventListener("change", function (e) {
+      var input = e.target;
+      if (!input || input.type !== "number") return;
+      var row = input.closest(".enq-row");
+      if (!row) return;
+      var key = row.getAttribute("data-key");
+      var qty = parseInt(input.value, 10);
+      if (isNaN(qty) || qty < 1) qty = 1;
+      if (qty > 999) qty = 999;
+      input.value = String(qty);
+      enqLoad().forEach(function (item) { if (enqKey(item) === key) item.qty = qty; });
+      enqSave();
+    });
+  }
+
+  /* Manual OE entry -> add to the enquiry list. */
+  var manualAddBtn = document.getElementById("manualAdd");
+  if (manualAddBtn) {
+    manualAddBtn.addEventListener("click", function () {
+      var oeInput = document.getElementById("manualOe");
+      var noteInput = document.getElementById("manualNote");
+      var err = document.getElementById("manualError");
+      var oe = oeInput ? oeInput.value.trim() : "";
+      if (!oe) {
+        if (err) { err.textContent = "Please enter an OE number first."; err.style.display = "block"; }
+        if (oeInput) oeInput.focus();
+        return;
+      }
+      var added = enqAdd({
+        oe: oe, type: "", brand: "", ref: "",
+        model: "", note: noteInput ? noteInput.value.trim() : "", manual: true
+      });
+      if (added) {
+        if (err) err.style.display = "none";
+        if (oeInput) oeInput.value = "";
+        if (noteInput) noteInput.value = "";
+        if (oeInput) oeInput.focus();
+      } else if (err) {
+        err.textContent = "This OE number is already in your enquiry list.";
+        err.style.display = "block";
+      }
+    });
+  }
+
+  /* "Add to Enquiry List" on the single-OE form in Find Parts. */
+  var oeAddBtn = document.getElementById("oeAddBtn");
+  if (oeAddBtn) {
+    oeAddBtn.addEventListener("click", function () {
+      var oeNum = document.getElementById("oeNumber");
+      var oeMod = document.getElementById("oeModel");
+      var err = document.getElementById("oeError");
+      var oe = oeNum ? oeNum.value.trim() : "";
+      if (!oe) {
+        if (err) { err.textContent = "Please enter an OE number first."; err.style.display = "block"; }
+        if (oeNum) oeNum.focus();
+        return;
+      }
+      if (err) err.style.display = "none";
+      var added = enqAdd({
+        oe: oe, type: "", brand: "", ref: "",
+        model: oeMod ? oeMod.value.trim() : "", note: "", manual: true
+      });
+      oeAddBtn.textContent = added ? "Added ✓" : "Already in List";
+      setTimeout(function () { oeAddBtn.textContent = "+ Add to Enquiry List"; }, 1800);
+    });
+  }
+
+  /* Send the whole list: WhatsApp (prefilled message) or email (mailto). */
+  var sendWaBtn = document.getElementById("sendWa");
+  if (sendWaBtn) {
+    sendWaBtn.addEventListener("click", function () {
+      if (!enqLoad().length) return;
+      window.open(
+        "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(enqMessage()),
+        "_blank"
+      );
+    });
+  }
+  var sendEmailBtn = document.getElementById("sendEmail");
+  if (sendEmailBtn) {
+    sendEmailBtn.addEventListener("click", function () {
+      if (!enqLoad().length) return;
+      var subject = "Quotation request — XKS Auto Parts";
+      window.location.href =
+        "mailto:" + ENQ_EMAIL + "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(enqMessage());
+    });
+  }
+  var clearEnqBtn = document.getElementById("clearEnq");
+  if (clearEnqBtn) {
+    clearEnqBtn.addEventListener("click", function () {
+      enquiryStore = [];
+      enqSave();
+      renderEnquiry();
+    });
+  }
+  renderEnquiry();
+
   /* ---------- product browser (Browse Parts) ---------- */
   /* Data: window.XKS_PRODUCTS from js/products-data.js — one row per part:
      [brand, product type, OE number, engine/model code, catalogue ref, system]
@@ -184,8 +412,13 @@
         html += "<div>System: " + esc(SYSTEM_NAMES[p[5]] || p[5]) + "</div>";
         if (p[4]) html += "<div>Catalogue ref: " + esc(p[4]) + "</div>";
         html += "</div>";
+        var key = p[2] ? "oe:" + p[2].trim().toUpperCase() : "ref:" + (p[4] || "");
         html += '<a class="btn btn-whatsapp btn-sm" href="' + waLink(p) +
           '" target="_blank" rel="noopener">Ask on WhatsApp</a>';
+        html += '<button class="btn btn-outline btn-sm enq-add" type="button" data-key="' + esc(key) +
+          '" data-oe="' + esc(p[2] || "") + '" data-type="' + esc(p[1]) +
+          '" data-brand="' + esc(p[0]) + '" data-ref="' + esc(p[4] || "") +
+          '" data-model="' + esc(p[3] || "") + '">+ Enquiry List</button>';
         html += "</article>";
       });
       grid.innerHTML = html;
@@ -223,6 +456,7 @@
       if (prevBtn) prevBtn.disabled = currentPage <= 1;
       if (nextBtn) nextBtn.disabled = currentPage >= pages;
       if (pager) pager.style.display = total === 0 ? "none" : "flex";
+      syncCardButtons();
     }
 
     function applyFilters() {
@@ -268,6 +502,20 @@
         render();
       });
     }
+    /* "+ Enquiry List" on a part card (event delegation: cards re-render). */
+    grid.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest(".enq-add") : null;
+      if (!b || b.disabled) return;
+      enqAdd({
+        oe: b.getAttribute("data-oe") || "",
+        type: b.getAttribute("data-type") || "",
+        brand: b.getAttribute("data-brand") || "",
+        ref: b.getAttribute("data-ref") || "",
+        model: b.getAttribute("data-model") || "",
+        note: "",
+        manual: false
+      });
+    });
     render();
   }
 })();
