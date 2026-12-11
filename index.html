@@ -18,17 +18,23 @@
     </a>
     <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#find">Find Parts</a>
-      <a href="#browse">Browse Parts</a>
-      <a href="#enquiry">Enquiry List</a>
-      <a href="#catalogues">Catalogues</a>
-      <a href="#products">Products</a>
-      <a href="#about">About</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Contact</a>
+      <a href="#home" data-i18n="nav.home">Home</a>
+      <a href="#find" data-i18n="nav.find">Find Parts</a>
+      <a href="#browse" data-i18n="nav.browse">Browse Parts</a>
+      <a href="#enquiry" data-i18n="nav.enquiry">Enquiry List</a>
+      <a href="#catalogues" data-i18n="nav.catalogues">Catalogues</a>
+      <a href="#products" data-i18n="nav.products">Products</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
-    <a class="btn btn-whatsapp btn-sm header-cta" href="https://wa.me/8617688719810?text=Hello%2C%20I%20am%20looking%20for%20auto%20parts." target="_blank" rel="noopener">WhatsApp Us</a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-lang="ar" aria-pressed="false">AR</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <a class="btn btn-whatsapp btn-sm header-cta" data-i18n="header.whatsapp" href="https://wa.me/8617688719810?text=Hello%2C%20I%20am%20looking%20for%20auto%20parts." target="_blank" rel="noopener">WhatsApp Us</a>
   </div>
 </header>
 
@@ -36,31 +42,31 @@
 <section class="hero" id="home">
   <div class="container">
     <div class="hero-headline">
-      <h1>Full-Line Auto Parts from China</h1>
-      <p class="hero-tagline">For wholesale auto parts, come to <strong>XKS</strong>.</p>
+      <h1 data-i18n="hero.title">Full-Line Auto Parts from China</h1>
+      <p class="hero-tagline" data-i18n-html="hero.tagline">For wholesale auto parts, come to <strong>XKS</strong>.</p>
     </div>
-    <p>OE-quality passenger-car parts for wholesalers, distributors and importers — shipped from Guangzhou, China, to your market.</p>
+    <p data-i18n="hero.intro">OE-quality passenger-car parts for wholesalers, distributors and importers — shipped from Guangzhou, China, to your market.</p>
     <div class="hero-points">
-      <span>OE-Standard Quality</span>
-      <span>No MOQ for Stock Items</span>
-      <span>1-Year Warranty</span>
-      <span>Wholesale Price Even for One Piece</span>
+      <span data-i18n="hero.point1">OE-Standard Quality</span>
+      <span data-i18n="hero.point2">No MOQ for Stock Items</span>
+      <span data-i18n="hero.point3">1-Year Warranty</span>
+      <span data-i18n="hero.point4">Wholesale Price Even for One Piece</span>
     </div>
     <div class="hero-cta">
-      <a class="btn btn-whatsapp" href="https://wa.me/8617688719810?text=Hello%2C%20I%20am%20looking%20for%20auto%20parts.%20Please%20send%20me%20your%20catalogue." target="_blank" rel="noopener">Chat on WhatsApp</a>
-      <a class="btn btn-outline" href="#catalogues">Browse Catalogues</a>
+      <a class="btn btn-whatsapp" data-i18n="hero.chat" href="https://wa.me/8617688719810?text=Hello%2C%20I%20am%20looking%20for%20auto%20parts.%20Please%20send%20me%20your%20catalogue." target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <a class="btn btn-outline" data-i18n="hero.catalogues" href="#catalogues">Browse Catalogues</a>
     </div>
-    <p class="hero-note">Send us the car model or OE number — we will send you our price.</p>
+    <p class="hero-note" data-i18n="hero.note">Send us the car model or OE number — we will send you our price.</p>
   </div>
 </section>
 
 <!-- ============ TRUST BAR ============ -->
 <div class="trust-bar">
   <div class="trust-grid">
-    <div class="trust-item"><strong>OE-Standard Quality</strong><span>Quality guaranteed</span></div>
-    <div class="trust-item"><strong>No MOQ</strong><span>For stock items</span></div>
-    <div class="trust-item"><strong>1-Year Warranty</strong><span>After-sales support</span></div>
-    <div class="trust-item"><strong>Wholesale Price Even for One Piece</strong><span>Even a single piece</span></div>
+    <div class="trust-item"><strong data-i18n="trust.1.t">OE-Standard Quality</strong><span data-i18n="trust.1.s">Quality guaranteed</span></div>
+    <div class="trust-item"><strong data-i18n="trust.2.t">No MOQ</strong><span data-i18n="trust.2.s">For stock items</span></div>
+    <div class="trust-item"><strong data-i18n="trust.3.t">1-Year Warranty</strong><span data-i18n="trust.3.s">After-sales support</span></div>
+    <div class="trust-item"><strong data-i18n="trust.4.t">Wholesale Price Even for One Piece</strong><span data-i18n="trust.4.s">Even a single piece</span></div>
   </div>
 </div>
 
@@ -68,15 +74,15 @@
 <section id="find">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Find Parts</div>
-      <h2>Find the part you need</h2>
-      <p class="lead">Start with your vehicle brand, or send us the OE number. We confirm fitment and send a quotation.</p>
+      <div class="kicker" data-i18n="find.kicker">Find Parts</div>
+      <h2 data-i18n="find.title">Find the part you need</h2>
+      <p class="lead" data-i18n="find.lead">Start with your vehicle brand, or send us the OE number. We confirm fitment and send a quotation.</p>
     </div>
 
     <div class="find-box">
-      <h3>1. Choose your vehicle brand</h3>
-      <p class="hint">Tap a brand to open its parts catalogue (free PDF download).</p>
-      <input class="brand-filter" id="brandFilter" type="text" placeholder="Type a brand, e.g. Toyota, Nissan, Hyundai…" aria-label="Filter brands">
+      <h3 data-i18n="find.step1">1. Choose your vehicle brand</h3>
+      <p class="hint" data-i18n="find.step1hint">Tap a brand to open its parts catalogue (free PDF download).</p>
+      <input class="brand-filter" id="brandFilter" type="text" data-i18n-ph="find.brandph" placeholder="Type a brand, e.g. Toyota, Nissan, Hyundai…" aria-label="Filter brands">
       <div class="brand-chips" id="brandChips">
         <a class="brand-chip" href="catalogues/XKS-Acura.pdf" target="_blank" rel="noopener"><img class="chip-logo" src="assets/brand-logos/acura.svg" alt=""><span>Acura</span></a>
         <a class="brand-chip" href="catalogues/XKS-Audi.pdf" target="_blank" rel="noopener"><img class="chip-logo" src="assets/brand-logos/audi.svg" alt=""><span>Audi</span></a>
@@ -110,20 +116,20 @@
         <a class="brand-chip" href="catalogues/XKS-Toyota.pdf" target="_blank" rel="noopener"><img class="chip-logo" src="assets/brand-logos/toyota.svg" alt=""><span>Toyota</span></a>
         <a class="brand-chip" href="catalogues/XKS-Volkswagen.pdf" target="_blank" rel="noopener"><img class="chip-logo" src="assets/brand-logos/volkswagen.svg" alt=""><span>Volkswagen</span></a>
       </div>
-      <p class="no-match" id="noMatch">No brand matches your search — try the full catalogue below, or send us the OE number.</p>
+      <p class="no-match" id="noMatch" data-i18n="find.nomatch">No brand matches your search — try the full catalogue below, or send us the OE number.</p>
     </div>
 
     <div class="find-box">
-      <h3>2. Or ask by OE number</h3>
-      <p class="hint">Enter the OE (original equipment) number and, if you know it, the car model. We will open WhatsApp with your message ready to send.</p>
+      <h3 data-i18n="find.step2">2. Or ask by OE number</h3>
+      <p class="hint" data-i18n="find.step2hint">Enter the OE (original equipment) number and, if you know it, the car model. We will open WhatsApp with your message ready to send.</p>
       <form class="oe-form" id="oeForm">
-        <input type="text" id="oeNumber" placeholder="OE number, e.g. 16100-09250" aria-label="OE number" autocomplete="off">
-        <input type="text" id="oeModel" placeholder="Car model (optional), e.g. Toyota Hilux 2018" aria-label="Car model" autocomplete="off">
-        <button class="btn btn-whatsapp" type="submit">Ask on WhatsApp</button>
-        <button class="btn btn-outline" type="button" id="oeAddBtn">+ Add to Enquiry List</button>
+        <input type="text" id="oeNumber" data-i18n-ph="find.oeph" placeholder="OE number, e.g. 16100-09250" aria-label="OE number" autocomplete="off">
+        <input type="text" id="oeModel" data-i18n-ph="find.modelph" placeholder="Car model (optional), e.g. Toyota Hilux 2018" aria-label="Car model" autocomplete="off">
+        <button class="btn btn-whatsapp" type="submit" data-i18n="find.ask">Ask on WhatsApp</button>
+        <button class="btn btn-outline" type="button" id="oeAddBtn" data-i18n="find.add">+ Add to Enquiry List</button>
       </form>
-      <p class="oe-error" id="oeError">Please enter an OE number first.</p>
-      <p class="fitment-note"><strong>Please note:</strong> fitment depends on the exact model, year, market and production period. If you are not sure, send us a photo of the old part together with the OE number and we will confirm before quoting.</p>
+      <p class="oe-error" id="oeError" data-i18n="Please enter an OE number first.">Please enter an OE number first.</p>
+      <p class="fitment-note" data-i18n-html="find.fitment"><strong>Please note:</strong> fitment depends on the exact model, year, market and production period. If you are not sure, send us a photo of the old part together with the OE number and we will confirm before quoting.</p>
     </div>
   </div>
 </section>
@@ -132,45 +138,45 @@
 <section id="browse" class="alt">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Browse Parts</div>
-      <h2>Search 3,336 parts by OE number</h2>
-      <p class="lead">Every part line from our catalogues, searchable here. Type an OE number, a product name or an engine code — then ask for a quotation on WhatsApp, or add parts to your enquiry list and send them all at once. Parts are quoted per OE number; nothing on this page is priced.</p>
+      <div class="kicker" data-i18n="browse.kicker">Browse Parts</div>
+      <h2 data-i18n="browse.title">Search 3,336 parts by OE number</h2>
+      <p class="lead" data-i18n="browse.lead">Every part line from our catalogues, searchable here. Type an OE number, a product name or an engine code — then ask for a quotation on WhatsApp, or add parts to your enquiry list and send them all at once. Parts are quoted per OE number; nothing on this page is priced.</p>
     </div>
 
     <div class="browse-box">
-      <input class="part-search" id="partSearch" type="text" placeholder="Search OE number, product or engine code — e.g. 16620-28011, water pump, 1AZ-FE…" aria-label="Search parts" autocomplete="off">
+      <input class="part-search" id="partSearch" type="text" data-i18n-ph="browse.searchph" placeholder="Search OE number, product or engine code — e.g. 16620-28011, water pump, 1AZ-FE…" aria-label="Search parts" autocomplete="off">
       <div class="browse-filters">
         <select id="brandSelect" aria-label="Filter by brand">
-          <option value="">All brands (31)</option>
+          <option value="" data-i18n="browse.allbrands">All brands (31)</option>
         </select>
         <select id="systemSelect" aria-label="Filter by system">
-          <option value="">All systems</option>
-          <option value="engine">Engine System (2,443)</option>
-          <option value="cooling">Cooling &amp; Fuel (0)</option>
-          <option value="chassis">Chassis, Suspension &amp; Steering (586)</option>
-          <option value="braking">Braking (0)</option>
-          <option value="transmission">Transmission &amp; Drivetrain (0)</option>
-          <option value="safety">Body Safety &amp; Airbag (0)</option>
-          <option value="electrical">Electrical &amp; Lighting (307)</option>
-          <option value="exterior">Body Exterior Parts (0)</option>
-          <option value="ac">Air Conditioning (0)</option>
-          <option value="wear">Other Wear Parts (0)</option>
+          <option value="" data-i18n="browse.allsystems">All systems</option>
+          <option value="engine" data-i18n="sys.engine">Engine System (2,443)</option>
+          <option value="cooling" data-i18n="sys.cooling">Cooling &amp; Fuel (0)</option>
+          <option value="chassis" data-i18n="sys.chassis">Chassis, Suspension &amp; Steering (586)</option>
+          <option value="braking" data-i18n="sys.braking">Braking (0)</option>
+          <option value="transmission" data-i18n="sys.transmission">Transmission &amp; Drivetrain (0)</option>
+          <option value="safety" data-i18n="sys.safety">Body Safety &amp; Airbag (0)</option>
+          <option value="electrical" data-i18n="sys.electrical">Electrical &amp; Lighting (307)</option>
+          <option value="exterior" data-i18n="sys.exterior">Body Exterior Parts (0)</option>
+          <option value="ac" data-i18n="sys.ac">Air Conditioning (0)</option>
+          <option value="wear" data-i18n="sys.wear">Other Wear Parts (0)</option>
         </select>
         <select id="typeSelect" aria-label="Filter by product type">
-          <option value="">All product types</option>
+          <option value="" data-i18n="browse.alltypes">All product types</option>
         </select>
       </div>
-      <p class="browse-meta" id="browseMeta">3,336 parts listed — engine, steering and electrical lines are in the online list.</p>
+      <p class="browse-meta" id="browseMeta" data-i18n="browse.meta.initial">3,336 parts listed — engine, steering and electrical lines are in the online list.</p>
     </div>
 
     <div class="parts-grid" id="partsGrid"></div>
     <p class="browse-empty" id="browseEmpty" hidden></p>
     <div class="pager" id="pager">
-      <button class="btn btn-outline btn-sm" id="prevPage" type="button">&larr; Previous</button>
+      <button class="btn btn-outline btn-sm" id="prevPage" type="button" data-i18n="pager.prev">&larr; Previous</button>
       <span class="page-info" id="pageInfo"></span>
-      <button class="btn btn-outline btn-sm" id="nextPage" type="button">Next &rarr;</button>
+      <button class="btn btn-outline btn-sm" id="nextPage" type="button" data-i18n="pager.next">Next &rarr;</button>
     </div>
-    <p class="fitment-note"><strong>Please note:</strong> the online list covers our engine, steering and electrical lines. For braking, transmission, body, air conditioning and other systems, send the OE number on WhatsApp — we carry a wider range than the online list shows. Fitment always depends on the exact model, year, market and production period, so we confirm by OE number or a photo of the old part before quoting.</p>
+    <p class="fitment-note" data-i18n-html="browse.fitment"><strong>Please note:</strong> the online list covers our engine, steering and electrical lines. For braking, transmission, body, air conditioning and other systems, send the OE number on WhatsApp — we carry a wider range than the online list shows. Fitment always depends on the exact model, year, market and production period, so we confirm by OE number or a photo of the old part before quoting.</p>
   </div>
 </section>
 
@@ -178,37 +184,37 @@
 <section id="enquiry">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Request a Quotation</div>
-      <h2>Send us your enquiry list</h2>
-      <p class="lead">Pick parts from the Browse Parts list, or type OE numbers yourself. Send the whole list at once on WhatsApp or by email — we will reply with a quotation. No account needed; your list is saved in this browser.</p>
+      <div class="kicker" data-i18n="enq.kicker">Request a Quotation</div>
+      <h2 data-i18n="enq.title">Send us your enquiry list</h2>
+      <p class="lead" data-i18n="enq.lead">Pick parts from the Browse Parts list, or type OE numbers yourself. Send the whole list at once on WhatsApp or by email — we will reply with a quotation. No account needed; your list is saved in this browser.</p>
     </div>
 
     <div class="enquiry-box">
-      <h3>1. Add OE numbers yourself</h3>
-      <p class="hint">Type an OE number and, if you know it, the product or car model. Then click “Add to List”.</p>
+      <h3 data-i18n="enq.step1">1. Add OE numbers yourself</h3>
+      <p class="hint" data-i18n="enq.step1hint">Type an OE number and, if you know it, the product or car model. Then click “Add to List”.</p>
       <div class="manual-add">
-        <input type="text" id="manualOe" placeholder="OE number, e.g. 16620-28011" aria-label="OE number" autocomplete="off">
-        <input type="text" id="manualNote" placeholder="Product or car model (optional)" aria-label="Product or car model" autocomplete="off">
-        <button class="btn btn-primary" type="button" id="manualAdd">Add to List</button>
+        <input type="text" id="manualOe" data-i18n-ph="enq.oeph" placeholder="OE number, e.g. 16620-28011" aria-label="OE number" autocomplete="off">
+        <input type="text" id="manualNote" data-i18n-ph="enq.noteph" placeholder="Product or car model (optional)" aria-label="Product or car model" autocomplete="off">
+        <button class="btn btn-primary" type="button" id="manualAdd" data-i18n="enq.add">Add to List</button>
       </div>
-      <p class="enq-error" id="manualError">Please enter an OE number first.</p>
+      <p class="enq-error" id="manualError" data-i18n="Please enter an OE number first.">Please enter an OE number first.</p>
 
-      <h3 style="margin-top:24px;">2. Your enquiry list</h3>
-      <p class="enq-empty" id="enquiryEmpty">Your list is empty. Search parts above and click “+ Enquiry List” on any part, or add an OE number here.</p>
+      <h3 style="margin-top:24px;" data-i18n="enq.step2">2. Your enquiry list</h3>
+      <p class="enq-empty" id="enquiryEmpty" data-i18n="enq.empty">Your list is empty. Search parts above and click “+ Enquiry List” on any part, or add an OE number here.</p>
       <div class="enq-list" id="enquiryList"></div>
 
-      <h3 style="margin-top:24px;">3. Your details (optional)</h3>
+      <h3 style="margin-top:24px;" data-i18n="enq.step3">3. Your details (optional)</h3>
       <div class="enq-fields">
-        <input type="text" id="enqName" placeholder="Your name" aria-label="Your name" autocomplete="off">
-        <input type="text" id="enqModel" placeholder="Car model, e.g. Toyota Hilux 2018" aria-label="Car model" autocomplete="off">
-        <textarea class="wide" id="enqNote" rows="2" placeholder="Anything else we should know? (optional)"></textarea>
+        <input type="text" id="enqName" data-i18n-ph="enq.nameph" placeholder="Your name" aria-label="Your name" autocomplete="off">
+        <input type="text" id="enqModel" data-i18n-ph="enq.modelph" placeholder="Car model, e.g. Toyota Hilux 2018" aria-label="Car model" autocomplete="off">
+        <textarea class="wide" id="enqNote" rows="2" data-i18n-ph="enq.noteph2" placeholder="Anything else we should know? (optional)"></textarea>
       </div>
       <div class="enq-actions">
-        <button class="btn btn-whatsapp" type="button" id="sendWa">Send via WhatsApp</button>
-        <button class="btn btn-primary" type="button" id="sendEmail">Send via Email</button>
-        <button class="btn btn-outline btn-sm" type="button" id="clearEnq">Clear List</button>
+        <button class="btn btn-whatsapp" type="button" id="sendWa" data-i18n="enq.sendwa">Send via WhatsApp</button>
+        <button class="btn btn-primary" type="button" id="sendEmail" data-i18n="enq.sendemail">Send via Email</button>
+        <button class="btn btn-outline btn-sm" type="button" id="clearEnq" data-i18n="enq.clear">Clear List</button>
       </div>
-      <p class="enq-tip">Tip: for a long list, email usually works better than WhatsApp. We reply with a quotation — prices are quoted per OE number, and we confirm fitment before quoting.</p>
+      <p class="enq-tip" data-i18n="enq.tip">Tip: for a long list, email usually works better than WhatsApp. We reply with a quotation — prices are quoted per OE number, and we confirm fitment before quoting.</p>
     </div>
   </div>
 </section>
@@ -217,52 +223,52 @@
 <section id="catalogues" class="alt">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Catalogues</div>
-      <h2>Parts catalogues — free download</h2>
-      <p class="lead">31 single-brand catalogues plus one full catalogue covering all brands. Catalogues list part numbers and vehicle applications. Prices are quoted per OE number on WhatsApp — no price list inside.</p>
+      <div class="kicker" data-i18n="cat.kicker">Catalogues</div>
+      <h2 data-i18n="cat.title">Parts catalogues — free download</h2>
+      <p class="lead" data-i18n="cat.lead">31 single-brand catalogues plus one full catalogue covering all brands. Catalogues list part numbers and vehicle applications. Prices are quoted per OE number on WhatsApp — no price list inside.</p>
     </div>
 
     <div class="total-card">
       <div>
-        <h3>Full Catalogue — All Brands</h3>
-        <p>462 pages, 3,336 part lines, 31 brands in one file. Start here if you carry several brands.</p>
+        <h3 data-i18n="cat.full.title">Full Catalogue — All Brands</h3>
+        <p data-i18n="cat.full.text">462 pages, 3,336 part lines, 31 brands in one file. Start here if you carry several brands.</p>
       </div>
-      <a class="btn btn-whatsapp" href="https://github.com/xksautoparts/xksautoparts.github.io/releases/download/v1.0/XKS-Auto-Parts-Catalogue-2021-V1.0.pdf" target="_blank" rel="noopener">Download Full Catalogue (34.8 MB)</a>
+      <a class="btn btn-whatsapp" data-i18n="cat.full.btn" href="https://github.com/xksautoparts/xksautoparts.github.io/releases/download/v1.0/XKS-Auto-Parts-Catalogue-2021-V1.0.pdf" target="_blank" rel="noopener">Download Full Catalogue (34.8 MB)</a>
     </div>
 
-    <p class="cat-note">Single-brand catalogues:</p>
+    <p class="cat-note" data-i18n="cat.note">Single-brand catalogues:</p>
     <div class="cat-grid">
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/acura.svg" alt="Acura logo" loading="lazy"><strong>Acura</strong><span class="meta">14 pages · 0.4 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Acura.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/audi.svg" alt="Audi logo" loading="lazy"><strong>Audi</strong><span class="meta">28 pages · 1.0 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Audi.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/bmw.svg" alt="BMW logo" loading="lazy"><strong>BMW</strong><span class="meta">21 pages · 0.7 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-BMW.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><strong>Cadillac</strong><span class="meta">10 pages · 0.3 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Cadillac.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/chery.svg" alt="Chery logo" loading="lazy"><strong>Chery</strong><span class="meta">16 pages · 0.5 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Chery.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/chevrolet.png" alt="Chevrolet logo" loading="lazy"><strong>Chevrolet</strong><span class="meta">28 pages · 1.0 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Chevrolet.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/citroen.svg" alt="Citro&#235;n logo" loading="lazy"><strong>Citro&#235;n</strong><span class="meta">9 pages · 0.3 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Citroen.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/daewoo.svg" alt="Daewoo logo" loading="lazy"><strong>Daewoo</strong><span class="meta">12 pages · 0.3 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Daewoo.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/daihatsu.svg" alt="Daihatsu logo" loading="lazy"><strong>Daihatsu</strong><span class="meta">12 pages · 1.1 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Daihatsu.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/ford.svg" alt="Ford logo" loading="lazy"><strong>Ford</strong><span class="meta">31 pages · 5.7 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Ford.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/great-wall.png" alt="Great Wall logo" loading="lazy"><strong>Great Wall</strong><span class="meta">14 pages · 0.4 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Great-Wall.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/honda.svg" alt="Honda logo" loading="lazy"><strong>Honda</strong><span class="meta">26 pages · 1.3 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Honda.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/hyundai.svg" alt="Hyundai logo" loading="lazy"><strong>Hyundai</strong><span class="meta">37 pages · 7.1 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Hyundai.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/infiniti.svg" alt="Infiniti logo" loading="lazy"><strong>Infiniti</strong><span class="meta">11 pages · 0.3 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Infiniti.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/isuzu.png" alt="Isuzu logo" loading="lazy"><strong>Isuzu</strong><span class="meta">7 pages · 0.2 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Isuzu.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/jeep.svg" alt="Jeep logo" loading="lazy"><strong>Jeep</strong><span class="meta">18 pages · 0.6 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Jeep.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><strong>Jilin</strong><span class="meta">7 pages · 0.2 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Jilin.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/kia.svg" alt="Kia logo" loading="lazy"><strong>Kia</strong><span class="meta">35 pages · 1.3 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Kia.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><strong>Land Rover</strong><span class="meta">19 pages · 0.8 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Land-Rover.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/lexus.svg" alt="Lexus logo" loading="lazy"><strong>Lexus</strong><span class="meta">22 pages · 0.8 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Lexus.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/mazda.svg" alt="Mazda logo" loading="lazy"><strong>Mazda</strong><span class="meta">22 pages · 0.8 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Mazda.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/mercedes-benz.svg" alt="Mercedes-Benz logo" loading="lazy"><strong>Mercedes-Benz</strong><span class="meta">28 pages · 1.0 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Mercedes-Benz.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/mitsubishi.svg" alt="Mitsubishi logo" loading="lazy"><strong>Mitsubishi</strong><span class="meta">33 pages · 1.2 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Mitsubishi.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/nissan.svg" alt="Nissan logo" loading="lazy"><strong>Nissan</strong><span class="meta">40 pages · 2.4 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Nissan.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/peugeot.svg" alt="Peugeot logo" loading="lazy"><strong>Peugeot</strong><span class="meta">18 pages · 0.6 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Peugeot.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><strong>Proton</strong><span class="meta">11 pages · 0.2 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Proton.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/renault.svg" alt="Renault logo" loading="lazy"><strong>Renault</strong><span class="meta">16 pages · 0.4 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Renault.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/subaru.svg" alt="Subaru logo" loading="lazy"><strong>Subaru</strong><span class="meta">16 pages · 0.4 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Subaru.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/suzuki.svg" alt="Suzuki logo" loading="lazy"><strong>Suzuki</strong><span class="meta">15 pages · 0.5 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Suzuki.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/toyota.svg" alt="Toyota logo" loading="lazy"><strong>Toyota</strong><span class="meta">57 pages · 2.3 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Toyota.pdf" target="_blank" rel="noopener">Download PDF</a></div>
-      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/volkswagen.svg" alt="Volkswagen logo" loading="lazy"><strong>Volkswagen</strong><span class="meta">27 pages · 1.1 MB</span><a class="btn btn-outline btn-sm" href="catalogues/XKS-Volkswagen.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/acura.svg" alt="Acura logo" loading="lazy"><strong>Acura</strong><span class="meta" data-i18n-meta="14|0.4">14 pages · 0.4 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Acura.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/audi.svg" alt="Audi logo" loading="lazy"><strong>Audi</strong><span class="meta" data-i18n-meta="28|1.0">28 pages · 1.0 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Audi.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/bmw.svg" alt="BMW logo" loading="lazy"><strong>BMW</strong><span class="meta" data-i18n-meta="21|0.7">21 pages · 0.7 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-BMW.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><strong>Cadillac</strong><span class="meta" data-i18n-meta="10|0.3">10 pages · 0.3 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Cadillac.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/chery.svg" alt="Chery logo" loading="lazy"><strong>Chery</strong><span class="meta" data-i18n-meta="16|0.5">16 pages · 0.5 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Chery.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/chevrolet.png" alt="Chevrolet logo" loading="lazy"><strong>Chevrolet</strong><span class="meta" data-i18n-meta="28|1.0">28 pages · 1.0 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Chevrolet.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/citroen.svg" alt="Citro&#235;n logo" loading="lazy"><strong>Citro&#235;n</strong><span class="meta" data-i18n-meta="9|0.3">9 pages · 0.3 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Citroen.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/daewoo.svg" alt="Daewoo logo" loading="lazy"><strong>Daewoo</strong><span class="meta" data-i18n-meta="12|0.3">12 pages · 0.3 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Daewoo.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/daihatsu.svg" alt="Daihatsu logo" loading="lazy"><strong>Daihatsu</strong><span class="meta" data-i18n-meta="12|1.1">12 pages · 1.1 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Daihatsu.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/ford.svg" alt="Ford logo" loading="lazy"><strong>Ford</strong><span class="meta" data-i18n-meta="31|5.7">31 pages · 5.7 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Ford.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/great-wall.png" alt="Great Wall logo" loading="lazy"><strong>Great Wall</strong><span class="meta" data-i18n-meta="14|0.4">14 pages · 0.4 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Great-Wall.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/honda.svg" alt="Honda logo" loading="lazy"><strong>Honda</strong><span class="meta" data-i18n-meta="26|1.3">26 pages · 1.3 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Honda.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/hyundai.svg" alt="Hyundai logo" loading="lazy"><strong>Hyundai</strong><span class="meta" data-i18n-meta="37|7.1">37 pages · 7.1 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Hyundai.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/infiniti.svg" alt="Infiniti logo" loading="lazy"><strong>Infiniti</strong><span class="meta" data-i18n-meta="11|0.3">11 pages · 0.3 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Infiniti.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/isuzu.png" alt="Isuzu logo" loading="lazy"><strong>Isuzu</strong><span class="meta" data-i18n-meta="7|0.2">7 pages · 0.2 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Isuzu.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/jeep.svg" alt="Jeep logo" loading="lazy"><strong>Jeep</strong><span class="meta" data-i18n-meta="18|0.6">18 pages · 0.6 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Jeep.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><strong>Jilin</strong><span class="meta" data-i18n-meta="7|0.2">7 pages · 0.2 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Jilin.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/kia.svg" alt="Kia logo" loading="lazy"><strong>Kia</strong><span class="meta" data-i18n-meta="35|1.3">35 pages · 1.3 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Kia.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><strong>Land Rover</strong><span class="meta" data-i18n-meta="19|0.8">19 pages · 0.8 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Land-Rover.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/lexus.svg" alt="Lexus logo" loading="lazy"><strong>Lexus</strong><span class="meta" data-i18n-meta="22|0.8">22 pages · 0.8 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Lexus.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/mazda.svg" alt="Mazda logo" loading="lazy"><strong>Mazda</strong><span class="meta" data-i18n-meta="22|0.8">22 pages · 0.8 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Mazda.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/mercedes-benz.svg" alt="Mercedes-Benz logo" loading="lazy"><strong>Mercedes-Benz</strong><span class="meta" data-i18n-meta="28|1.0">28 pages · 1.0 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Mercedes-Benz.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/mitsubishi.svg" alt="Mitsubishi logo" loading="lazy"><strong>Mitsubishi</strong><span class="meta" data-i18n-meta="33|1.2">33 pages · 1.2 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Mitsubishi.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/nissan.svg" alt="Nissan logo" loading="lazy"><strong>Nissan</strong><span class="meta" data-i18n-meta="40|2.4">40 pages · 2.4 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Nissan.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/peugeot.svg" alt="Peugeot logo" loading="lazy"><strong>Peugeot</strong><span class="meta" data-i18n-meta="18|0.6">18 pages · 0.6 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Peugeot.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><strong>Proton</strong><span class="meta" data-i18n-meta="11|0.2">11 pages · 0.2 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Proton.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/renault.svg" alt="Renault logo" loading="lazy"><strong>Renault</strong><span class="meta" data-i18n-meta="16|0.4">16 pages · 0.4 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Renault.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/subaru.svg" alt="Subaru logo" loading="lazy"><strong>Subaru</strong><span class="meta" data-i18n-meta="16|0.4">16 pages · 0.4 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Subaru.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/suzuki.svg" alt="Suzuki logo" loading="lazy"><strong>Suzuki</strong><span class="meta" data-i18n-meta="15|0.5">15 pages · 0.5 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Suzuki.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/toyota.svg" alt="Toyota logo" loading="lazy"><strong>Toyota</strong><span class="meta" data-i18n-meta="57|2.3">57 pages · 2.3 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Toyota.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+      <div class="cat-card"><img class="cat-logo" src="assets/brand-logos/volkswagen.svg" alt="Volkswagen logo" loading="lazy"><strong>Volkswagen</strong><span class="meta" data-i18n-meta="27|1.1">27 pages · 1.1 MB</span><a class="btn btn-outline btn-sm" data-i18n="cat.download" href="catalogues/XKS-Volkswagen.pdf" target="_blank" rel="noopener">Download PDF</a></div>
     </div>
   </div>
 </section>
@@ -271,70 +277,70 @@
 <section id="products">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Products</div>
-      <h2>Ten systems, full-line passenger-car parts</h2>
-      <p class="lead">From engine parts to wear parts — one supplier for your whole range. Japanese, German, Korean, American and Chinese vehicle models.</p>
+      <div class="kicker" data-i18n="prod.kicker">Products</div>
+      <h2 data-i18n="prod.title">Ten systems, full-line passenger-car parts</h2>
+      <p class="lead" data-i18n="prod.lead">From engine parts to wear parts — one supplier for your whole range. Japanese, German, Korean, American and Chinese vehicle models.</p>
     </div>
 
     <div class="systems-grid">
-      <div class="system-card"><h3><span class="num">1</span>Engine System</h3><p>Belt tensioner assemblies, idler pulleys, timing chains &amp; belts, water pumps, ignition coils, turbochargers, pistons, valves and more.</p></div>
-      <div class="system-card"><h3><span class="num">2</span>Cooling &amp; Fuel</h3><p>Radiators, condensers, electric fans, fuel pumps, fuel filters and related parts.</p></div>
-      <div class="system-card"><h3><span class="num">3</span>Chassis, Suspension &amp; Steering</h3><p>Shock absorbers, control arms, steering racks, wheel hub assemblies, ball joints, power steering pumps and bushings.</p></div>
-      <div class="system-card"><h3><span class="num">4</span>Braking</h3><p>Brake pads, brake discs, brake drums, calipers, master cylinders, ABS pumps and sensors.</p></div>
-      <div class="system-card"><h3><span class="num">5</span>Transmission &amp; Drivetrain</h3><p>Clutch kits, pressure plates, release bearings, valve bodies, differentials and oil seals.</p></div>
-      <div class="system-card"><h3><span class="num">6</span>Body Safety &amp; Airbag</h3><p>Clock springs, airbags, airbag modules, collision sensors, seat belts and pretensioners.</p></div>
-      <div class="system-card"><h3><span class="num">7</span>Electrical &amp; Lighting</h3><p>Alternators, starters, headlamps, tail lamps, wiper motors, horns, wiring harnesses and relays.</p></div>
-      <div class="system-card"><h3><span class="num">8</span>Body Exterior Parts</h3><p>Bumpers, grilles, fenders, doors, bonnets, mirrors, glass and trims.</p></div>
-      <div class="system-card"><h3><span class="num">9</span>Air Conditioning</h3><p>AC compressors, expansion valves, evaporators, blower motors and receiver dryers.</p></div>
-      <div class="system-card"><h3><span class="num">10</span>Other Wear Parts</h3><p>Oil, air and cabin filters, oil seals, hoses, clamps and other fast-moving consumables.</p></div>
+      <div class="system-card"><h3><span class="num">1</span><span data-i18n="prod.sys1.name">Engine System</span></h3><p data-i18n="prod.sys1.desc">Belt tensioner assemblies, idler pulleys, timing chains &amp; belts, water pumps, ignition coils, turbochargers, pistons, valves and more.</p></div>
+      <div class="system-card"><h3><span class="num">2</span><span data-i18n="prod.sys2.name">Cooling &amp; Fuel</span></h3><p data-i18n="prod.sys2.desc">Radiators, condensers, electric fans, fuel pumps, fuel filters and related parts.</p></div>
+      <div class="system-card"><h3><span class="num">3</span><span data-i18n="prod.sys3.name">Chassis, Suspension &amp; Steering</span></h3><p data-i18n="prod.sys3.desc">Shock absorbers, control arms, steering racks, wheel hub assemblies, ball joints, power steering pumps and bushings.</p></div>
+      <div class="system-card"><h3><span class="num">4</span><span data-i18n="prod.sys4.name">Braking</span></h3><p data-i18n="prod.sys4.desc">Brake pads, brake discs, brake drums, calipers, master cylinders, ABS pumps and sensors.</p></div>
+      <div class="system-card"><h3><span class="num">5</span><span data-i18n="prod.sys5.name">Transmission &amp; Drivetrain</span></h3><p data-i18n="prod.sys5.desc">Clutch kits, pressure plates, release bearings, valve bodies, differentials and oil seals.</p></div>
+      <div class="system-card"><h3><span class="num">6</span><span data-i18n="prod.sys6.name">Body Safety &amp; Airbag</span></h3><p data-i18n="prod.sys6.desc">Clock springs, airbags, airbag modules, collision sensors, seat belts and pretensioners.</p></div>
+      <div class="system-card"><h3><span class="num">7</span><span data-i18n="prod.sys7.name">Electrical &amp; Lighting</span></h3><p data-i18n="prod.sys7.desc">Alternators, starters, headlamps, tail lamps, wiper motors, horns, wiring harnesses and relays.</p></div>
+      <div class="system-card"><h3><span class="num">8</span><span data-i18n="prod.sys8.name">Body Exterior Parts</span></h3><p data-i18n="prod.sys8.desc">Bumpers, grilles, fenders, doors, bonnets, mirrors, glass and trims.</p></div>
+      <div class="system-card"><h3><span class="num">9</span><span data-i18n="prod.sys9.name">Air Conditioning</span></h3><p data-i18n="prod.sys9.desc">AC compressors, expansion valves, evaporators, blower motors and receiver dryers.</p></div>
+      <div class="system-card"><h3><span class="num">10</span><span data-i18n="prod.sys10.name">Other Wear Parts</span></h3><p data-i18n="prod.sys10.desc">Oil, air and cabin filters, oil seals, hoses, clamps and other fast-moving consumables.</p></div>
     </div>
 
     <div class="photos-wrap">
       <figure>
         <img class="ninegrid" src="assets/ninegrid-1x1.jpg" alt="Some of our products: fan clutches, control arm bushings, ignition coils, idler pulleys, power steering pumps, wheel hub assemblies, belt tensioner assemblies, water pumps and steering racks" loading="lazy">
-        <figcaption>Some of our products — fan clutches, control arm bushings, ignition coils, idler pulleys, power steering pumps, wheel hub assemblies, belt tensioner assemblies, water pumps and steering racks.</figcaption>
+        <figcaption data-i18n="prod.ninecap">Some of our products — fan clutches, control arm bushings, ignition coils, idler pulleys, power steering pumps, wheel hub assemblies, belt tensioner assemblies, water pumps and steering racks.</figcaption>
       </figure>
       <div>
-        <h3>Sample product photos</h3>
-        <p class="lead" style="margin-bottom:16px;">Real photos of stock items — water pumps, wheel hub assemblies, belt tensioner assemblies, idler pulleys, steering racks, ignition coils and more. Tell us the OE number or car model and we will confirm availability and send a quotation.</p>
+        <h3 data-i18n="prod.photos.title">Sample product photos</h3>
+        <p class="lead" style="margin-bottom:16px;" data-i18n="prod.photos.lead">Real photos of stock items — water pumps, wheel hub assemblies, belt tensioner assemblies, idler pulleys, steering racks, ignition coils and more. Tell us the OE number or car model and we will confirm availability and send a quotation.</p>
         <div class="gallery">
-          <figure><img src="assets/products/p01.png" alt="Timing Tensioner — sample product photo" loading="lazy"><figcaption>Timing Tensioner</figcaption></figure>
-          <figure><img src="assets/products/p02.png" alt="Wheel Hub Assembly — sample product photo" loading="lazy"><figcaption>Wheel Hub Assembly</figcaption></figure>
-          <figure><img src="assets/products/p03.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
-          <figure><img src="assets/products/p04.png" alt="Power Steering Pump — sample product photo" loading="lazy"><figcaption>Power Steering Pump</figcaption></figure>
-          <figure><img src="assets/products/p05.png" alt="Drive Shaft — sample product photo" loading="lazy"><figcaption>Drive Shaft</figcaption></figure>
-          <figure><img src="assets/products/p06.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
-          <figure><img src="assets/products/p07.png" alt="Idler Pulley — sample product photo" loading="lazy"><figcaption>Idler Pulley</figcaption></figure>
-          <figure><img src="assets/products/p08.png" alt="Ignition Coil — sample product photo" loading="lazy"><figcaption>Ignition Coil</figcaption></figure>
-          <figure><img src="assets/products/p09.png" alt="Spark Plug Wires — sample product photo" loading="lazy"><figcaption>Spark Plug Wires</figcaption></figure>
-          <figure><img src="assets/products/p10.png" alt="Fuel Injector — sample product photo" loading="lazy"><figcaption>Fuel Injector</figcaption></figure>
-          <figure><img src="assets/products/p11.png" alt="Fuel Pump Assembly — sample product photo" loading="lazy"><figcaption>Fuel Pump Assembly</figcaption></figure>
-          <figure><img src="assets/products/p12.png" alt="Engine Mount — sample product photo" loading="lazy"><figcaption>Engine Mount</figcaption></figure>
-          <figure><img src="assets/products/p13.png" alt="Clock Spring — sample product photo" loading="lazy"><figcaption>Clock Spring</figcaption></figure>
-          <figure><img src="assets/products/p14.png" alt="Power Window Switch — sample product photo" loading="lazy"><figcaption>Power Window Switch</figcaption></figure>
-          <figure><img src="assets/products/p15.png" alt="Control Arms — sample product photo" loading="lazy"><figcaption>Control Arms</figcaption></figure>
-          <figure><img src="assets/products/p16.png" alt="Drive Shaft — sample product photo" loading="lazy"><figcaption>Drive Shaft</figcaption></figure>
-          <figure><img src="assets/products/p17.png" alt="Steering Rack — sample product photo" loading="lazy"><figcaption>Steering Rack</figcaption></figure>
-          <figure><img src="assets/products/p18.png" alt="Water Pump — sample product photo" loading="lazy"><figcaption>Water Pump</figcaption></figure>
-          <figure><img src="assets/products/p19.png" alt="Cooling Fan Motor — sample product photo" loading="lazy"><figcaption>Cooling Fan Motor</figcaption></figure>
-          <figure><img src="assets/products/p20.png" alt="Oxygen Sensor — sample product photo" loading="lazy"><figcaption>Oxygen Sensor</figcaption></figure>
-          <figure><img src="assets/products/p25.png" alt="Thermostat — sample product photo" loading="lazy"><figcaption>Thermostat</figcaption></figure>
-          <figure><img src="assets/products/p28.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
-          <figure><img src="assets/products/p29.png" alt="Idler Pulley — sample product photo" loading="lazy"><figcaption>Idler Pulley</figcaption></figure>
-          <figure><img src="assets/products/p30.png" alt="Idler Pulley — sample product photo" loading="lazy"><figcaption>Idler Pulley</figcaption></figure>
-          <figure><img src="assets/products/p31.png" alt="Idler Pulley — sample product photo" loading="lazy"><figcaption>Idler Pulley</figcaption></figure>
-          <figure><img src="assets/products/p32.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
-          <figure><img src="assets/products/p33.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
-          <figure><img src="assets/products/p34.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
-          <figure><img src="assets/products/p35.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
-          <figure><img src="assets/products/p36.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
-          <figure><img src="assets/products/p37.png" alt="Sample product photo" loading="lazy"><figcaption>Sample Product</figcaption></figure>
-          <figure><img src="assets/products/p38.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
-          <figure><img src="assets/products/p39.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
-          <figure><img src="assets/products/p40.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
-          <figure><img src="assets/products/p41.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
+          <figure data-i18n-type="Timing Tensioner"><img src="assets/products/p01.png" alt="Timing Tensioner — sample product photo" loading="lazy"><figcaption>Timing Tensioner</figcaption></figure>
+          <figure data-i18n-type="Wheel Hub Assembly"><img src="assets/products/p02.png" alt="Wheel Hub Assembly — sample product photo" loading="lazy"><figcaption>Wheel Hub Assembly</figcaption></figure>
+          <figure data-i18n-type="Belt Tensioner Assembly"><img src="assets/products/p03.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
+          <figure data-i18n-type="Power Steering Pump"><img src="assets/products/p04.png" alt="Power Steering Pump — sample product photo" loading="lazy"><figcaption>Power Steering Pump</figcaption></figure>
+          <figure data-i18n-type="Drive Shaft"><img src="assets/products/p05.png" alt="Drive Shaft — sample product photo" loading="lazy"><figcaption>Drive Shaft</figcaption></figure>
+          <figure data-i18n-type="Belt Tensioner Assembly"><img src="assets/products/p06.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
+          <figure data-i18n-type="Idler Pulley"><img src="assets/products/p07.png" alt="Idler Pulley — sample product photo" loading="lazy"><figcaption>Idler Pulley</figcaption></figure>
+          <figure data-i18n-type="Ignition Coil"><img src="assets/products/p08.png" alt="Ignition Coil — sample product photo" loading="lazy"><figcaption>Ignition Coil</figcaption></figure>
+          <figure data-i18n-type="Spark Plug Wires"><img src="assets/products/p09.png" alt="Spark Plug Wires — sample product photo" loading="lazy"><figcaption>Spark Plug Wires</figcaption></figure>
+          <figure data-i18n-type="Fuel Injector"><img src="assets/products/p10.png" alt="Fuel Injector — sample product photo" loading="lazy"><figcaption>Fuel Injector</figcaption></figure>
+          <figure data-i18n-type="Fuel Pump Assembly"><img src="assets/products/p11.png" alt="Fuel Pump Assembly — sample product photo" loading="lazy"><figcaption>Fuel Pump Assembly</figcaption></figure>
+          <figure data-i18n-type="Engine Mount"><img src="assets/products/p12.png" alt="Engine Mount — sample product photo" loading="lazy"><figcaption>Engine Mount</figcaption></figure>
+          <figure data-i18n-type="Clock Spring"><img src="assets/products/p13.png" alt="Clock Spring — sample product photo" loading="lazy"><figcaption>Clock Spring</figcaption></figure>
+          <figure data-i18n-type="Power Window Switch"><img src="assets/products/p14.png" alt="Power Window Switch — sample product photo" loading="lazy"><figcaption>Power Window Switch</figcaption></figure>
+          <figure data-i18n-type="Control Arms"><img src="assets/products/p15.png" alt="Control Arms — sample product photo" loading="lazy"><figcaption>Control Arms</figcaption></figure>
+          <figure data-i18n-type="Drive Shaft"><img src="assets/products/p16.png" alt="Drive Shaft — sample product photo" loading="lazy"><figcaption>Drive Shaft</figcaption></figure>
+          <figure data-i18n-type="Steering Rack"><img src="assets/products/p17.png" alt="Steering Rack — sample product photo" loading="lazy"><figcaption>Steering Rack</figcaption></figure>
+          <figure data-i18n-type="Water Pump"><img src="assets/products/p18.png" alt="Water Pump — sample product photo" loading="lazy"><figcaption>Water Pump</figcaption></figure>
+          <figure data-i18n-type="Cooling Fan Motor"><img src="assets/products/p19.png" alt="Cooling Fan Motor — sample product photo" loading="lazy"><figcaption>Cooling Fan Motor</figcaption></figure>
+          <figure data-i18n-type="Oxygen Sensor"><img src="assets/products/p20.png" alt="Oxygen Sensor — sample product photo" loading="lazy"><figcaption>Oxygen Sensor</figcaption></figure>
+          <figure data-i18n-type="Thermostat"><img src="assets/products/p25.png" alt="Thermostat — sample product photo" loading="lazy"><figcaption>Thermostat</figcaption></figure>
+          <figure data-i18n-type="Belt Tensioner Assembly"><img src="assets/products/p28.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
+          <figure data-i18n-type="Idler Pulley"><img src="assets/products/p29.png" alt="Idler Pulley — sample product photo" loading="lazy"><figcaption>Idler Pulley</figcaption></figure>
+          <figure data-i18n-type="Idler Pulley"><img src="assets/products/p30.png" alt="Idler Pulley — sample product photo" loading="lazy"><figcaption>Idler Pulley</figcaption></figure>
+          <figure data-i18n-type="Idler Pulley"><img src="assets/products/p31.png" alt="Idler Pulley — sample product photo" loading="lazy"><figcaption>Idler Pulley</figcaption></figure>
+          <figure data-i18n-type="Belt Tensioner Assembly"><img src="assets/products/p32.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
+          <figure data-i18n-type="Belt Tensioner Assembly"><img src="assets/products/p33.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
+          <figure data-i18n-type="Belt Tensioner Assembly"><img src="assets/products/p34.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
+          <figure data-i18n-type="Belt Tensioner Assembly"><img src="assets/products/p35.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
+          <figure data-i18n-type="Belt Tensioner Assembly"><img src="assets/products/p36.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
+          <figure data-i18n-type="Sample Product"><img src="assets/products/p37.png" alt="Sample product photo" loading="lazy"><figcaption>Sample Product</figcaption></figure>
+          <figure data-i18n-type="Belt Tensioner Assembly"><img src="assets/products/p38.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
+          <figure data-i18n-type="Belt Tensioner Assembly"><img src="assets/products/p39.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
+          <figure data-i18n-type="Belt Tensioner Assembly"><img src="assets/products/p40.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
+          <figure data-i18n-type="Belt Tensioner Assembly"><img src="assets/products/p41.png" alt="Belt Tensioner Assembly — sample product photo" loading="lazy"><figcaption>Belt Tensioner Assembly</figcaption></figure>
         </div>
-        <p class="gallery-note">Photos are samples only. We supply by OE number and vehicle model — send the OE number or a photo of the old part for an exact match.</p>
+        <p class="gallery-note" data-i18n="prod.gallery.note">Photos are samples only. We supply by OE number and vehicle model — send the OE number or a photo of the old part for an exact match.</p>
       </div>
     </div>
   </div>
@@ -344,24 +350,24 @@
 <section id="about" class="alt">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Why XKS</div>
-      <h2>Quality parts, reliable partnership</h2>
+      <div class="kicker" data-i18n="about.kicker">Why XKS</div>
+      <h2 data-i18n="about.title">Quality parts, reliable partnership</h2>
     </div>
     <div class="why-grid">
-      <div class="why-card"><div class="icon">&#10003;</div><strong>OE-Standard Quality</strong><p>Parts built to OE standard, quality guaranteed — so your customers keep coming back.</p></div>
-      <div class="why-card"><div class="icon">&#128230;</div><strong>No MOQ for Stock Items</strong><p>Order what you need. In-stock products have no minimum order quantity.</p></div>
-      <div class="why-card"><div class="icon">&#128737;</div><strong>1-Year Warranty</strong><p>Full after-sales support on the parts we supply.</p></div>
-      <div class="why-card"><div class="icon">&#9200;</div><strong>Wholesale Price Even for One Piece</strong><p>One piece or a full order — every order is priced at wholesale.</p></div>
+      <div class="why-card"><div class="icon">&#10003;</div><strong data-i18n="why.1.t">OE-Standard Quality</strong><p data-i18n="why.1.d">Parts built to OE standard, quality guaranteed — so your customers keep coming back.</p></div>
+      <div class="why-card"><div class="icon">&#128230;</div><strong data-i18n="why.2.t">No MOQ for Stock Items</strong><p data-i18n="why.2.d">Order what you need. In-stock products have no minimum order quantity.</p></div>
+      <div class="why-card"><div class="icon">&#128737;</div><strong data-i18n="why.3.t">1-Year Warranty</strong><p data-i18n="why.3.d">Full after-sales support on the parts we supply.</p></div>
+      <div class="why-card"><div class="icon">&#9200;</div><strong data-i18n="why.4.t">Wholesale Price Even for One Piece</strong><p data-i18n="why.4.d">One piece or a full order — every order is priced at wholesale.</p></div>
     </div>
     <div class="about-text">
-      <p><strong><span class="notranslate" translate="no">Guangzhou Xinkaisheng Auto Parts Co., Ltd.</span> (广州鑫凯盛汽车配件有限公司， XKS Auto Parts)</strong> is based in Guangzhou, China. We supply full-line passenger-car parts to wholesalers, distributors and importers — mainly in Kenya, Nigeria, Tanzania and other African markets — covering Japanese, German, Korean, American and Chinese vehicle models.</p>
-      <p>Our promise is simple: high quality, great value, and parts you can sell with confidence — no lost customers over poor quality, no repeated after-sales problems.</p>
+      <p data-i18n-html="about.p1"><strong><span class="notranslate" translate="no">Guangzhou Xinkaisheng Auto Parts Co., Ltd.</span> (广州鑫凯盛汽车配件有限公司， XKS Auto Parts)</strong> is based in Guangzhou, China. We supply full-line passenger-car parts to wholesalers, distributors and importers — mainly in Kenya, Nigeria, Tanzania and other African markets — covering Japanese, German, Korean, American and Chinese vehicle models.</p>
+      <p data-i18n="about.p2">Our promise is simple: high quality, great value, and parts you can sell with confidence — no lost customers over poor quality, no repeated after-sales problems.</p>
       <ul>
-        <li>Full-line range across ten systems, 31 brands, 3,300+ part lines</li>
-        <li>Stock available for fast-moving items, consolidated shipping from China</li>
-        <li>One contact on WhatsApp for catalogues, fitment checks and quotations</li>
+        <li data-i18n="about.li1">Full-line range across ten systems, 31 brands, 3,300+ part lines</li>
+        <li data-i18n="about.li2">Stock available for fast-moving items, consolidated shipping from China</li>
+        <li data-i18n="about.li3">One contact on WhatsApp for catalogues, fitment checks and quotations</li>
       </ul>
-      <p><strong>How to work with us:</strong> send the car model or OE number on WhatsApp — or a photo of the old part. We confirm fitment and send a quotation. In-stock products have no minimum order, and every part we supply carries a 1-year warranty.</p>
+      <p data-i18n-html="about.p3"><strong>How to work with us:</strong> send the car model or OE number on WhatsApp — or a photo of the old part. We confirm fitment and send a quotation. In-stock products have no minimum order, and every part we supply carries a 1-year warranty.</p>
     </div>
   </div>
 </section>
@@ -370,42 +376,42 @@
 <section id="faq">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">FAQ</div>
-      <h2>Frequently asked questions</h2>
-      <p class="lead">Short answers. Anything else — ask us on WhatsApp.</p>
+      <div class="kicker" data-i18n="faq.kicker">FAQ</div>
+      <h2 data-i18n="faq.title">Frequently asked questions</h2>
+      <p class="lead" data-i18n="faq.lead">Short answers. Anything else — ask us on WhatsApp.</p>
     </div>
     <div class="faq-list">
       <details>
-        <summary>How do I get a price?</summary>
-        <p>Send the OE number and, if you know it, the car model on WhatsApp — or send a photo of the old part. We confirm fitment and reply with a quotation. You can also collect several parts in your <a href="#enquiry">enquiry list</a> and send them all at once on WhatsApp or by email. Prices are quoted per OE number; there is no price list on this site.</p>
+        <summary data-i18n="faq.q1">How do I get a price?</summary>
+        <p data-i18n-html="faq.a1">Send the OE number and, if you know it, the car model on WhatsApp — or send a photo of the old part. We confirm fitment and reply with a quotation. You can also collect several parts in your <a href="#enquiry">enquiry list</a> and send them all at once on WhatsApp or by email. Prices are quoted per OE number; there is no price list on this site.</p>
       </details>
       <details>
-        <summary>Is there a minimum order quantity?</summary>
-        <p>No. In-stock products have no minimum order — order what you need.</p>
+        <summary data-i18n="faq.q2">Is there a minimum order quantity?</summary>
+        <p data-i18n="faq.a2">No. In-stock products have no minimum order — order what you need.</p>
       </details>
       <details>
-        <summary>What warranty do you provide?</summary>
-        <p>A 1-year warranty on the parts we supply, with after-sales support.</p>
+        <summary data-i18n="faq.q3">What warranty do you provide?</summary>
+        <p data-i18n="faq.a3">A 1-year warranty on the parts we supply, with after-sales support.</p>
       </details>
       <details>
-        <summary>What kind of parts do you supply?</summary>
-        <p>OE-quality aftermarket passenger-car parts made in China, across ten systems and 31 vehicle brands. Parts are supplied in neutral packaging.</p>
+        <summary data-i18n="faq.q4">What kind of parts do you supply?</summary>
+        <p data-i18n="faq.a4">OE-quality aftermarket passenger-car parts made in China, across ten systems and 31 vehicle brands. Parts are supplied in neutral packaging.</p>
       </details>
       <details>
-        <summary>Do you offer custom packaging and parts engraving?</summary>
-        <p>Yes. We support custom packaging and parts engraving (lettering) service — ask us on WhatsApp for details. We refuse to make counterfeit brand packaging and take a firm stand against infringement.</p>
+        <summary data-i18n="faq.q5">Do you offer custom packaging and parts engraving?</summary>
+        <p data-i18n="faq.a5">Yes. We support custom packaging and parts engraving (lettering) service — ask us on WhatsApp for details. We refuse to make counterfeit brand packaging and take a firm stand against infringement.</p>
       </details>
       <details>
-        <summary>How do I confirm a part will fit my car?</summary>
-        <p>Fitment depends on the exact model, year, market and production period. Confirm by OE number or a photo of the old part before ordering, and we will check before quoting.</p>
+        <summary data-i18n="faq.q6">How do I confirm a part will fit my car?</summary>
+        <p data-i18n="faq.a6">Fitment depends on the exact model, year, market and production period. Confirm by OE number or a photo of the old part before ordering, and we will check before quoting.</p>
       </details>
       <details>
-        <summary>How does shipping work?</summary>
-        <p>Parts are shipped from Guangzhou, China. Ask us on WhatsApp for freight options to your country.</p>
+        <summary data-i18n="faq.q7">How does shipping work?</summary>
+        <p data-i18n="faq.a7">Parts are shipped from Guangzhou, China. Ask us on WhatsApp for freight options to your country.</p>
       </details>
       <details>
-        <summary>Can I download your catalogues?</summary>
-        <p>Yes — 31 single-brand catalogues plus the full catalogue are free PDF downloads in the Catalogues section above. They list part numbers and vehicle applications.</p>
+        <summary data-i18n="faq.q8">Can I download your catalogues?</summary>
+        <p data-i18n="faq.a8">Yes — 31 single-brand catalogues plus the full catalogue are free PDF downloads in the Catalogues section above. They list part numbers and vehicle applications.</p>
       </details>
     </div>
   </div>
@@ -415,32 +421,32 @@
 <section id="contact">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">Contact</div>
-      <h2>Talk to us on WhatsApp</h2>
-      <p class="lead">The fastest way to reach us: send the car model or OE number and we will reply promptly.</p>
+      <div class="kicker" data-i18n="contact.kicker">Contact</div>
+      <h2 data-i18n="contact.title">Talk to us on WhatsApp</h2>
+      <p class="lead" data-i18n="contact.lead">The fastest way to reach us: send the car model or OE number and we will reply promptly.</p>
     </div>
     <div class="contact-grid">
       <div class="contact-card">
         <h3>WhatsApp</h3>
         <p class="big">+86 176 8871 9810</p>
-        <p>Mon–Sat, 09:00–23:00 (Beijing time)</p>
-        <a class="btn btn-whatsapp" href="https://wa.me/8617688719810?text=Hello%2C%20I%20am%20looking%20for%20auto%20parts." target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <p data-i18n="contact.hours">Mon–Sat, 09:00–23:00 (Beijing time)</p>
+        <a class="btn btn-whatsapp" data-i18n="hero.chat" href="https://wa.me/8617688719810?text=Hello%2C%20I%20am%20looking%20for%20auto%20parts." target="_blank" rel="noopener">Chat on WhatsApp</a>
       </div>
       <div class="contact-card">
-        <h3>Email</h3>
+        <h3 data-i18n="contact.emailh">Email</h3>
         <p class="big">shawnxksautoparts@gmail.com</p>
-        <p>For catalogues, quotations and business cooperation.</p>
-        <a class="btn btn-primary" href="mailto:shawnxksautoparts@gmail.com?subject=Auto%20parts%20enquiry%20—%20XKS">Send Email</a>
+        <p data-i18n="contact.emailtext">For catalogues, quotations and business cooperation.</p>
+        <a class="btn btn-primary" data-i18n="contact.sendemail" href="mailto:shawnxksautoparts@gmail.com?subject=Auto%20parts%20enquiry%20—%20XKS">Send Email</a>
       </div>
       <div class="contact-card">
-        <h3>Address</h3>
+        <h3 data-i18n="contact.address">Address</h3>
         <p class="big">Guangzhou, China</p>
         <p>18881 Guangyuan East Road, Yuexiu District, Guangzhou, China</p>
         <p><span class="notranslate" translate="no">Guangzhou Xinkaisheng Auto Parts Co., Ltd.</span></p>
       </div>
       <div class="contact-card">
-        <h3>Follow Us</h3>
-        <p>News, product photos and stock updates on our social pages.</p>
+        <h3 data-i18n="contact.follow">Follow Us</h3>
+        <p data-i18n="contact.followtext">News, product photos and stock updates on our social pages.</p>
         <ul class="social-links">
           <li><a href="https://www.instagram.com/xksautoparts/" target="_blank" rel="noopener"><strong>Instagram</strong> — @xksautoparts</a></li>
           <li><a href="https://www.facebook.com/share/1E49aDzy4v/?mibextid=wwXIfr" target="_blank" rel="noopener"><strong>Facebook</strong> — XKS Auto Parts</a></li>
@@ -457,22 +463,22 @@
     <div class="footer-inner">
       <div>
         <img src="assets/logo-white.png" alt="XKS Auto Parts logo">
-        <p>Full-Line Auto Parts from China.<br>OE-Standard Quality · No MOQ · 1-Year Warranty</p>
+        <p data-i18n-html="footer.tagline">Full-Line Auto Parts from China.<br>OE-Standard Quality · No MOQ · 1-Year Warranty</p>
       </div>
       <div>
-        <h4>Browse</h4>
+        <h4 data-i18n="footer.browse">Browse</h4>
         <ul>
-          <li><a href="#find">Find Parts</a></li>
-          <li><a href="#browse">Browse Parts</a></li>
-          <li><a href="#enquiry">Enquiry List</a></li>
-          <li><a href="#catalogues">Catalogues</a></li>
-          <li><a href="#products">Products</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#find" data-i18n="nav.find">Find Parts</a></li>
+          <li><a href="#browse" data-i18n="nav.browse">Browse Parts</a></li>
+          <li><a href="#enquiry" data-i18n="nav.enquiry">Enquiry List</a></li>
+          <li><a href="#catalogues" data-i18n="nav.catalogues">Catalogues</a></li>
+          <li><a href="#products" data-i18n="nav.products">Products</a></li>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
         </ul>
       </div>
       <div>
-        <h4>Follow Us</h4>
+        <h4 data-i18n="footer.follow">Follow Us</h4>
         <ul>
           <li><a href="https://www.instagram.com/xksautoparts/" target="_blank" rel="noopener">Instagram — @xksautoparts</a></li>
           <li><a href="https://www.facebook.com/share/1E49aDzy4v/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook — XKS Auto Parts</a></li>
@@ -480,7 +486,7 @@
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h4 data-i18n="footer.contact">Contact</h4>
         <ul>
           <li>WhatsApp: <a href="https://wa.me/8617688719810" target="_blank" rel="noopener">+86 176 8871 9810</a></li>
           <li>Email: <a href="mailto:shawnxksautoparts@gmail.com">shawnxksautoparts@gmail.com</a></li>
@@ -489,15 +495,16 @@
       </div>
     </div>
     <div class="footer-bottom">
-      © <span id="year">2026</span> <span class="notranslate" translate="no">Guangzhou Xinkaisheng Auto Parts Co., Ltd.</span> All rights reserved.
+      © <span id="year">2026</span> <span class="notranslate" translate="no">Guangzhou Xinkaisheng Auto Parts Co., Ltd.</span> <span data-i18n="footer.rights">All rights reserved.</span>
     </div>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/8617688719810?text=Hello%2C%20I%20am%20looking%20for%20auto%20parts." target="_blank" rel="noopener">WhatsApp Us</a>
-<a class="enq-float" href="#enquiry">Enquiry List (<span id="enqCount">0</span>)</a>
+<a class="wa-float" data-i18n="float.whatsapp" href="https://wa.me/8617688719810?text=Hello%2C%20I%20am%20looking%20for%20auto%20parts." target="_blank" rel="noopener">WhatsApp Us</a>
+<a class="enq-float" href="#enquiry"><span data-i18n="float.enquiry">Enquiry List</span> (<span id="enqCount">0</span>)</a>
 
 <script src="js/products-data.js"></script>
+<script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
