@@ -146,7 +146,7 @@
     var list = enqLoad();
     var lines = ["Hello, I would like a quotation for the following parts:"];
     list.forEach(function (item, idx) {
-      var label = item.oe ? "OE " + item.oe : "Catalogue ref " + item.ref;
+      var label = item.oe ? "OE " + item.oe : item.ref;
       var desc = item.type || item.note || "";
       var line = (idx + 1) + ". " + label;
       if (desc) line += " — " + desc;
@@ -195,7 +195,7 @@
     if (emptyEl) emptyEl.hidden = true;
     var html = "";
     list.forEach(function (item, idx) {
-      var label = item.oe ? "OE " + item.oe : "Catalogue ref " + item.ref;
+      var label = item.oe ? "OE " + item.oe : item.ref;
       var desc = item.type || item.note || "Part";
       var sub = desc + (item.brand ? " · " + item.brand : "");
       if (item.model) sub += " · Model code: " + item.model;
@@ -392,7 +392,7 @@
         .replace(/"/g, "&quot;");
     }
     function waLink(p) {
-      var id = p[2] ? "OE number " + p[2] : "catalogue ref " + p[4];
+      var id = p[2] ? "OE number " + p[2] : p[4];
       var msg =
         "Hi, I need a quote for " + id + " (" + p[1] + ", " + p[0] + "). " +
         "Please send me your price. Thank you!";
@@ -418,7 +418,6 @@
         html += "<div>Brand: " + esc(p[0]) + "</div>";
         if (p[3]) html += "<div>Engine / model code: " + esc(p[3]) + "</div>";
         html += "<div>System: " + esc(SYSTEM_NAMES[p[5]] || p[5]) + "</div>";
-        if (p[4]) html += "<div>Catalogue ref: " + esc(p[4]) + "</div>";
         html += "</div>";
         var key = enqKey({ oe: p[2] || "", ref: p[4] || "", type: p[1] });
         html += '<a class="btn btn-whatsapp btn-sm" href="' + waLink(p) +
