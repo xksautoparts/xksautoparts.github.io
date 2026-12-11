@@ -115,8 +115,16 @@
     try { window.localStorage.setItem(ENQ_KEY, JSON.stringify(enquiryStore || [])); } catch (e) {}
   }
   function enqKey(item) {
-    if (item.oe) return "oe:" + item.oe.trim().toUpperCase();
-    return "ref:" + (item.ref || "");
+    /* Key on the catalogue row identity, not the OE alone: two different
+       products can share one OE number (e.g. 16620-28011 is both a belt
+       tensioner assembly, ref DS010001, and an idler pulley, ref
+       DS010001-L). Manual entries carry no ref/type, so identical manual
+       OEs still dedupe against each other. */
+    var oe = item.oe ? item.oe.trim().toUpperCase() : "";
+    var ref = item.ref || "";
+    var type = item.type || "";
+    if (ref || oe) return "ref:" + ref + "|oe:" + oe + "|type:" + type;
+    return "type:" + type;
   }
   function enqAdd(item) {
     var list = enqLoad();
@@ -412,7 +420,7 @@
         html += "<div>System: " + esc(SYSTEM_NAMES[p[5]] || p[5]) + "</div>";
         if (p[4]) html += "<div>Catalogue ref: " + esc(p[4]) + "</div>";
         html += "</div>";
-        var key = p[2] ? "oe:" + p[2].trim().toUpperCase() : "ref:" + (p[4] || "");
+        var key = enqKey({ oe: p[2] || "", ref: p[4] || "", type: p[1] });
         html += '<a class="btn btn-whatsapp btn-sm" href="' + waLink(p) +
           '" target="_blank" rel="noopener">Ask on WhatsApp</a>';
         html += '<button class="btn btn-outline btn-sm enq-add" type="button" data-key="' + esc(key) +
