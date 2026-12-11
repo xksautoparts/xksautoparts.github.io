@@ -4,6 +4,16 @@
 
   var WA_NUMBER = "8617688719810";
 
+  /* Language helper (js/i18n.js, loaded before this file). Falls back to
+     English copy if it is ever missing, so the page never breaks. */
+  var I18N = window.XKS_I18N || {
+    t: function (s) { return s; },
+    tType: function (s) { return s; },
+    tSystem: function (s) { return s; },
+    fmtNum: function (n) { return n.toLocaleString("en-US"); },
+    plural: function (k, n) { return n + (n === 1 ? " part found" : " parts found"); }
+  };
+
   /* Footer year */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -173,7 +183,7 @@
     btns.forEach(function (b) {
       var added = !!keys[b.getAttribute("data-key")];
       b.disabled = added;
-      b.textContent = added ? "Added ✓" : "+ Enquiry List";
+      b.textContent = added ? I18N.t("Added ✓") : I18N.t("+ Enquiry List");
     });
   }
   function renderEnquiry() {
@@ -196,13 +206,13 @@
     var html = "";
     list.forEach(function (item, idx) {
       var label = item.oe ? "OE " + item.oe : item.ref;
-      var desc = item.type || item.note || "Part";
+      var desc = item.type ? I18N.tType(item.type) : (item.note || I18N.t("Part"));
       var sub = desc + (item.brand ? " · " + item.brand : "");
-      if (item.model) sub += " · Model code: " + item.model;
+      if (item.model) sub += " · " + I18N.t("Model code: ") + item.model;
       html += '<div class="enq-row" data-key="' + enqEsc(enqKey(item)) + '">';
       html += '<div class="enq-main"><strong>' + (idx + 1) + ". " + enqEsc(label) + "</strong><span>" + enqEsc(sub) + "</span></div>";
-      html += '<label class="enq-qty">Qty <input type="number" min="1" max="999" value="' + (item.qty || 1) + '" aria-label="Quantity"></label>';
-      html += '<button class="enq-remove" type="button">Remove</button>';
+      html += '<label class="enq-qty">' + I18N.t("Qty") + ' <input type="number" min="1" max="999" value="' + (item.qty || 1) + '" aria-label="Quantity"></label>';
+      html += '<button class="enq-remove" type="button">' + I18N.t("Remove") + '</button>';
       html += "</div>";
     });
     wrap.innerHTML = html;
@@ -246,7 +256,7 @@
       var err = document.getElementById("manualError");
       var oe = oeInput ? oeInput.value.trim() : "";
       if (!oe) {
-        if (err) { err.textContent = "Please enter an OE number first."; err.style.display = "block"; }
+        if (err) { err.textContent = I18N.t("Please enter an OE number first."); err.style.display = "block"; }
         if (oeInput) oeInput.focus();
         return;
       }
@@ -260,7 +270,7 @@
         if (noteInput) noteInput.value = "";
         if (oeInput) oeInput.focus();
       } else if (err) {
-        err.textContent = "This OE number is already in your enquiry list.";
+        err.textContent = I18N.t("This OE number is already in your enquiry list.");
         err.style.display = "block";
       }
     });
@@ -275,7 +285,7 @@
       var err = document.getElementById("oeError");
       var oe = oeNum ? oeNum.value.trim() : "";
       if (!oe) {
-        if (err) { err.textContent = "Please enter an OE number first."; err.style.display = "block"; }
+        if (err) { err.textContent = I18N.t("Please enter an OE number first."); err.style.display = "block"; }
         if (oeNum) oeNum.focus();
         return;
       }
@@ -284,8 +294,8 @@
         oe: oe, type: "", brand: "", ref: "",
         model: oeMod ? oeMod.value.trim() : "", note: "", manual: true
       });
-      oeAddBtn.textContent = added ? "Added ✓" : "Already in List";
-      setTimeout(function () { oeAddBtn.textContent = "+ Add to Enquiry List"; }, 1800);
+      oeAddBtn.textContent = added ? I18N.t("Added ✓") : I18N.t("Already in List");
+      setTimeout(function () { oeAddBtn.textContent = I18N.t("+ Add to Enquiry List"); }, 1800);
     });
   }
 
@@ -351,7 +361,7 @@
     var debounceTimer = null;
 
     /* Fill the brand / product-type dropdowns with counts, most first. */
-    function fillSelect(sel, counts) {
+    function fillSelect(sel, counts, translateTypes) {
       if (!sel) return;
       var names = Object.keys(counts).sort(function (a, b) {
         return counts[b] - counts[a];
@@ -359,9 +369,22 @@
       names.forEach(function (name) {
         var opt = document.createElement("option");
         opt.value = name;
-        opt.textContent = name + " (" + counts[name] + ")";
+        opt.textContent = (translateTypes ? I18N.tType(name) : name) + " (" + counts[name] + ")";
         sel.appendChild(opt);
       });
+    }
+    /* Rebuild the brand / type dropdowns (keeps the first "All ..." option,
+       which is static HTML and translated by i18n.js). Called on init and
+       whenever the language changes; filters reset to "all". */
+    function rebuildSelects() {
+      [brandSel, typeSel].forEach(function (sel) {
+        if (!sel) return;
+        while (sel.options.length > 1) sel.remove(1);
+      });
+      fillSelect(brandSel, brandCounts, false);
+      fillSelect(typeSel, typeCounts, true);
+      if (brandSel) brandSel.value = "";
+      if (typeSel) typeSel.value = "";
     }
     var brandCounts = {};
     var typeCounts = {};
@@ -369,16 +392,16 @@
       brandCounts[p[0]] = (brandCounts[p[0]] || 0) + 1;
       typeCounts[p[1]] = (typeCounts[p[1]] || 0) + 1;
     });
-    fillSelect(brandSel, brandCounts);
-    fillSelect(typeSel, typeCounts);
+    fillSelect(brandSel, brandCounts, false);
+    fillSelect(typeSel, typeCounts, true);
 
     /* Search is forgiving about dashes/spaces/case: "16620 28011" finds
        "16620-28011"; every word typed must match somewhere in the row. */
     function norm(s) {
-      return (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      return (s || "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
     }
     function rowMatches(p, tokens) {
-      var hay = norm(p[0] + " " + p[1] + " " + p[2] + " " + p[3] + " " + p[4]);
+      var hay = norm(p[0] + " " + p[1] + " " + I18N.tType(p[1]) + " " + I18N.tSystem(SYSTEM_NAMES[p[5]] || p[5]) + " " + p[2] + " " + p[3] + " " + p[4]);
       for (var i = 0; i < tokens.length; i++) {
         if (hay.indexOf(tokens[i]) === -1) return false;
       }
@@ -408,45 +431,39 @@
       var html = "";
       page.forEach(function (p) {
         html += '<article class="part-card">';
-        html += '<div class="part-type">' + esc(p[1]) + "</div>";
+        html += '<div class="part-type">' + esc(I18N.tType(p[1])) + "</div>";
         if (p[2]) {
           html += '<div class="part-oe">OE ' + esc(p[2]) + "</div>";
         } else {
-          html += '<div class="part-oe"><span class="oe-missing">OE not listed in catalogue</span></div>';
+          html += '<div class="part-oe"><span class="oe-missing">' + esc(I18N.t("OE not listed in catalogue")) + '</span></div>';
         }
         html += '<div class="part-meta">';
-        html += "<div>Brand: " + esc(p[0]) + "</div>";
-        if (p[3]) html += "<div>Engine / model code: " + esc(p[3]) + "</div>";
-        html += "<div>System: " + esc(SYSTEM_NAMES[p[5]] || p[5]) + "</div>";
+        html += "<div>" + esc(I18N.t("Brand: ")) + esc(p[0]) + "</div>";
+        if (p[3]) html += "<div>" + esc(I18N.t("Engine / model code: ")) + esc(p[3]) + "</div>";
+        html += "<div>" + esc(I18N.t("System: ")) + esc(I18N.tSystem(SYSTEM_NAMES[p[5]] || p[5])) + "</div>";
         html += "</div>";
         var key = enqKey({ oe: p[2] || "", ref: p[4] || "", type: p[1] });
         html += '<a class="btn btn-whatsapp btn-sm" href="' + waLink(p) +
-          '" target="_blank" rel="noopener">Ask on WhatsApp</a>';
+          '" target="_blank" rel="noopener">' + esc(I18N.t("Ask on WhatsApp")) + '</a>';
         html += '<button class="btn btn-outline btn-sm enq-add" type="button" data-key="' + esc(key) +
           '" data-oe="' + esc(p[2] || "") + '" data-type="' + esc(p[1]) +
           '" data-brand="' + esc(p[0]) + '" data-ref="' + esc(p[4] || "") +
-          '" data-model="' + esc(p[3] || "") + '">+ Enquiry List</button>';
+          '" data-model="' + esc(p[3] || "") + '">' + esc(I18N.t("+ Enquiry List")) + '</button>';
         html += "</article>";
       });
       grid.innerHTML = html;
 
       if (meta) {
-        meta.textContent =
-          total.toLocaleString("en-US") + " part" + (total === 1 ? "" : "s") +
-          " found — engine, steering and electrical lines are in the online list.";
+        meta.textContent = I18N.plural("browse.meta", total);
       }
       if (emptyEl) {
         if (total === 0) {
           emptyEl.hidden = false;
           var sys = systemSel ? systemSel.value : "";
           if (NO_DATA_SYSTEMS.indexOf(sys) !== -1) {
-            emptyEl.textContent =
-              "No parts from this system are in the online list yet — we carry a wider " +
-              "range than the online list shows. Send the OE number on WhatsApp and we will check it for you.";
+            emptyEl.textContent = I18N.t("No parts from this system are in the online list yet — we carry a wider range than the online list shows. Send the OE number on WhatsApp and we will check it for you.");
           } else {
-            emptyEl.textContent =
-              "No parts match your search. Check the OE number, or send it to us on " +
-              "WhatsApp and we will check it for you.";
+            emptyEl.textContent = I18N.t("No parts match your search. Check the OE number, or send it to us on WhatsApp and we will check it for you.");
           }
         } else {
           emptyEl.hidden = true;
@@ -455,10 +472,14 @@
       if (pageInfo) {
         pageInfo.textContent =
           total === 0
-            ? "Page 0 of 0"
-            : "Page " + currentPage + " of " + pages + " — showing " +
-              (start + 1) + "–" + Math.min(start + PAGE_SIZE, total) +
-              " of " + total.toLocaleString("en-US");
+            ? I18N.t("Page 0 of 0")
+            : I18N.t("Page {c} of {p} — showing {a}–{b} of {t}", {
+                c: I18N.fmtNum(currentPage),
+                p: I18N.fmtNum(pages),
+                a: I18N.fmtNum(start + 1),
+                b: I18N.fmtNum(Math.min(start + PAGE_SIZE, total)),
+                t: I18N.fmtNum(total)
+              });
       }
       if (prevBtn) prevBtn.disabled = currentPage <= 1;
       if (nextBtn) nextBtn.disabled = currentPage >= pages;
@@ -522,6 +543,11 @@
         note: "",
         manual: false
       });
+    });
+    document.addEventListener("xks-lang-change", function () {
+      rebuildSelects();
+      applyFilters();
+      renderEnquiry();
     });
     render();
   }
