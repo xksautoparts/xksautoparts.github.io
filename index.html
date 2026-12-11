@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>XKS Auto Parts | Full-Line Auto Parts from China — Guangzhou Xinkaisheng Auto Parts Co., Ltd.</title>
-<meta name="description" content="XKS Auto Parts (Guangzhou Xinkaisheng Auto Parts Co., Ltd.) supplies OE-quality passenger-car parts to wholesalers, distributors and importers. Search 3,336 parts by OE number, download free catalogues, and get a quotation on WhatsApp. No minimum order for stock items, 1-year warranty.">
+<meta name="description" content="XKS Auto Parts (Guangzhou Xinkaisheng Auto Parts Co., Ltd.) supplies OE-quality passenger-car parts to wholesalers, distributors and importers. Search 3,336 parts by OE number, download free catalogues, and get a quotation on WhatsApp or send an enquiry list. No minimum order for stock items, 1-year warranty.">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -21,6 +21,7 @@
       <a href="#home">Home</a>
       <a href="#find">Find Parts</a>
       <a href="#browse">Browse Parts</a>
+      <a href="#enquiry">Enquiry List</a>
       <a href="#catalogues">Catalogues</a>
       <a href="#products">Products</a>
       <a href="#about">About</a>
@@ -119,6 +120,7 @@
         <input type="text" id="oeNumber" placeholder="OE number, e.g. 16100-09250" aria-label="OE number" autocomplete="off">
         <input type="text" id="oeModel" placeholder="Car model (optional), e.g. Toyota Hilux 2018" aria-label="Car model" autocomplete="off">
         <button class="btn btn-whatsapp" type="submit">Ask on WhatsApp</button>
+        <button class="btn btn-outline" type="button" id="oeAddBtn">+ Add to Enquiry List</button>
       </form>
       <p class="oe-error" id="oeError">Please enter an OE number first.</p>
       <p class="fitment-note"><strong>Please note:</strong> fitment depends on the exact model, year, market and production period. If you are not sure, send us a photo of the old part together with the OE number and we will confirm before quoting.</p>
@@ -132,7 +134,7 @@
     <div class="section-head">
       <div class="kicker">Browse Parts</div>
       <h2>Search 3,336 parts by OE number</h2>
-      <p class="lead">Every part line from our catalogues, searchable here. Type an OE number, a product name or an engine code — then ask for a quotation on WhatsApp. Parts are quoted per OE number; nothing on this page is priced.</p>
+      <p class="lead">Every part line from our catalogues, searchable here. Type an OE number, a product name or an engine code — then ask for a quotation on WhatsApp, or add parts to your enquiry list and send them all at once. Parts are quoted per OE number; nothing on this page is priced.</p>
     </div>
 
     <div class="browse-box">
@@ -169,6 +171,45 @@
       <button class="btn btn-outline btn-sm" id="nextPage" type="button">Next &rarr;</button>
     </div>
     <p class="fitment-note"><strong>Please note:</strong> the online list covers our engine, steering and electrical lines. For braking, transmission, body, air conditioning and other systems, send the OE number on WhatsApp — we carry a wider range than the online list shows. Fitment always depends on the exact model, year, market and production period, so we confirm by OE number or a photo of the old part before quoting.</p>
+  </div>
+</section>
+
+<!-- ============ ENQUIRY LIST ============ -->
+<section id="enquiry">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Request a Quotation</div>
+      <h2>Send us your enquiry list</h2>
+      <p class="lead">Pick parts from the Browse Parts list, or type OE numbers yourself. Send the whole list at once on WhatsApp or by email — we will reply with a quotation. No account needed; your list is saved in this browser.</p>
+    </div>
+
+    <div class="enquiry-box">
+      <h3>1. Add OE numbers yourself</h3>
+      <p class="hint">Type an OE number and, if you know it, the product or car model. Then click “Add to List”.</p>
+      <div class="manual-add">
+        <input type="text" id="manualOe" placeholder="OE number, e.g. 16620-28011" aria-label="OE number" autocomplete="off">
+        <input type="text" id="manualNote" placeholder="Product or car model (optional)" aria-label="Product or car model" autocomplete="off">
+        <button class="btn btn-primary" type="button" id="manualAdd">Add to List</button>
+      </div>
+      <p class="enq-error" id="manualError">Please enter an OE number first.</p>
+
+      <h3 style="margin-top:24px;">2. Your enquiry list</h3>
+      <p class="enq-empty" id="enquiryEmpty">Your list is empty. Search parts above and click “+ Enquiry List” on any part, or add an OE number here.</p>
+      <div class="enq-list" id="enquiryList"></div>
+
+      <h3 style="margin-top:24px;">3. Your details (optional)</h3>
+      <div class="enq-fields">
+        <input type="text" id="enqName" placeholder="Your name" aria-label="Your name" autocomplete="off">
+        <input type="text" id="enqModel" placeholder="Car model, e.g. Toyota Hilux 2018" aria-label="Car model" autocomplete="off">
+        <textarea class="wide" id="enqNote" rows="2" placeholder="Anything else we should know? (optional)"></textarea>
+      </div>
+      <div class="enq-actions">
+        <button class="btn btn-whatsapp" type="button" id="sendWa">Send via WhatsApp</button>
+        <button class="btn btn-primary" type="button" id="sendEmail">Send via Email</button>
+        <button class="btn btn-outline btn-sm" type="button" id="clearEnq">Clear List</button>
+      </div>
+      <p class="enq-tip">Tip: for a long list, email usually works better than WhatsApp. We reply with a quotation — prices are quoted per OE number, and we confirm fitment before quoting.</p>
+    </div>
   </div>
 </section>
 
@@ -336,7 +377,7 @@
     <div class="faq-list">
       <details>
         <summary>How do I get a price?</summary>
-        <p>Send the OE number and, if you know it, the car model on WhatsApp — or send a photo of the old part. We confirm fitment and reply with a quotation. Prices are quoted per OE number; there is no price list on this site.</p>
+        <p>Send the OE number and, if you know it, the car model on WhatsApp — or send a photo of the old part. We confirm fitment and reply with a quotation. You can also collect several parts in your <a href="#enquiry">enquiry list</a> and send them all at once on WhatsApp or by email. Prices are quoted per OE number; there is no price list on this site.</p>
       </details>
       <details>
         <summary>Is there a minimum order quantity?</summary>
@@ -423,6 +464,7 @@
         <ul>
           <li><a href="#find">Find Parts</a></li>
           <li><a href="#browse">Browse Parts</a></li>
+          <li><a href="#enquiry">Enquiry List</a></li>
           <li><a href="#catalogues">Catalogues</a></li>
           <li><a href="#products">Products</a></li>
           <li><a href="#about">About</a></li>
@@ -453,6 +495,7 @@
 </footer>
 
 <a class="wa-float" href="https://wa.me/8617688719810?text=Hello%2C%20I%20am%20looking%20for%20auto%20parts." target="_blank" rel="noopener">WhatsApp Us</a>
+<a class="enq-float" href="#enquiry">Enquiry List (<span id="enqCount">0</span>)</a>
 
 <script src="js/products-data.js"></script>
 <script src="js/main.js"></script>
