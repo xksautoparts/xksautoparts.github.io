@@ -24,7 +24,7 @@ html { scroll-behavior: smooth; }
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Arabic", "Noto Naskh Arabic", sans-serif;
   color: var(--ink);
   background: var(--bg);
   line-height: 1.6;
@@ -79,6 +79,16 @@ h3 { font-size: 1.1rem; margin-bottom: 6px; }
   color: var(--blue);
 }
 
+/* ---------- language switcher ---------- */
+.lang-switch { display: flex; gap: 2px; flex-shrink: 0; }
+.lang-switch button {
+  background: #fff; border: 1px solid var(--line); color: var(--muted);
+  font-weight: 700; font-size: 0.82rem; padding: 6px 8px; cursor: pointer;
+  border-radius: 6px;
+}
+.lang-switch button:hover { color: var(--blue); border-color: var(--blue); }
+.lang-switch button.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
 /* ---------- buttons ---------- */
 .btn {
   display: inline-block; font-weight: 700; border-radius: 8px;
@@ -123,9 +133,9 @@ h3 { font-size: 1.1rem; margin-bottom: 6px; }
 }
 .trust-item {
   padding: 22px 18px; text-align: center;
-  border-left: 1px solid var(--line);
+  border-inline-start: 1px solid var(--line);
 }
-.trust-item:first-child { border-left: none; }
+.trust-item:first-child { border-inline-start: none; }
 .trust-item strong { display: block; color: var(--blue); font-size: 1.05rem; }
 .trust-item span { color: var(--muted); font-size: 0.88rem; }
 
@@ -213,7 +223,7 @@ h3 { font-size: 1.1rem; margin-bottom: 6px; }
 .system-card h3 .num {
   display: inline-block; width: 26px; height: 26px; line-height: 26px;
   text-align: center; border-radius: 50%; background: var(--orange);
-  color: #fff; font-size: 0.85rem; margin-right: 8px; vertical-align: 2px;
+  color: #fff; font-size: 0.85rem; margin-inline-end: 8px; vertical-align: 2px;
 }
 .system-card p { color: var(--muted); font-size: 0.94rem; }
 .photos-wrap {
@@ -247,7 +257,7 @@ h3 { font-size: 1.1rem; margin-bottom: 6px; }
 .why-card p { color: var(--muted); font-size: 0.94rem; }
 .about-text { max-width: 780px; }
 .about-text p { margin-bottom: 12px; }
-.about-text ul { margin: 0 0 12px 22px; color: var(--muted); }
+.about-text ul { margin: 0 0 12px; margin-inline-start: 22px; color: var(--muted); }
 
 /* ---------- contact ---------- */
 .contact-grid {
@@ -281,7 +291,7 @@ h3 { font-size: 1.1rem; margin-bottom: 6px; }
 
 /* ---------- floating WhatsApp ---------- */
 .wa-float {
-  position: fixed; right: 20px; bottom: 20px; z-index: 90;
+  position: fixed; inset-inline-end: 20px; bottom: 20px; z-index: 90;
   background: #25d366; color: #fff; font-weight: 700;
   padding: 13px 18px; border-radius: 999px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
@@ -300,8 +310,10 @@ h3 { font-size: 1.1rem; margin-bottom: 6px; }
   .main-nav.open { display: flex; }
   .nav-toggle { display: block; }
   .header-cta { display: none; }
+  .brand small { display: none; }
+  .lang-switch button { padding: 5px 6px; font-size: 0.78rem; }
   .trust-grid { grid-template-columns: repeat(2, 1fr); }
-  .trust-item:nth-child(3) { border-left: none; }
+  .trust-item:nth-child(3) { border-inline-start: none; }
   .trust-item { border-top: 1px solid var(--line); }
   .trust-item:nth-child(-n+2) { border-top: none; }
   .photos-wrap { grid-template-columns: 1fr; }
@@ -383,7 +395,7 @@ h3 { font-size: 1.1rem; margin-bottom: 6px; }
 
 /* ---------- enquiry list ---------- */
 .enq-float {
-  position: fixed; right: 20px; bottom: 88px; z-index: 90;
+  position: fixed; inset-inline-end: 20px; bottom: 88px; z-index: 90;
   background: var(--blue); color: #fff; font-weight: 700;
   padding: 13px 18px; border-radius: 999px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
@@ -442,4 +454,14 @@ h3 { font-size: 1.1rem; margin-bottom: 6px; }
 @media (max-width: 860px) {
   .enq-fields { grid-template-columns: 1fr; }
   .enq-float { bottom: 84px; padding: 11px 14px; font-size: 0.92rem; }
+}
+
+/* ---------- right-to-left (Arabic) ---------- */
+[dir="rtl"] .fitment-note {
+  border-left: none; border-right: 4px solid var(--orange);
+  border-radius: 8px 0 0 8px;
+}
+/* OE numbers / codes are Latin runs: keep their reading order in RTL. */
+[dir="rtl"] .part-oe, [dir="rtl"] .part-meta, [dir="rtl"] .enq-main strong {
+  unicode-bidi: plaintext;
 }
