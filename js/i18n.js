@@ -50,6 +50,10 @@
       "trust.3.s": "Service après-vente",
       "trust.4.t": "Prix de gros même pour une seule pièce",
       "trust.4.s": "Même pour une seule pièce",
+      /* product video */
+      "video.kicker": "Vidéo produits",
+      "video.title": "Nos produits en stock",
+      "video.lead": "Pompes à eau, tendeurs de courroie, galets enrouleurs, plaquettes de frein, moyeux de roue, bobines d'allumage, crémaillères de direction et plus — qualité OE, prêts à expédier de Guangzhou.",
       /* find parts */
       "find.kicker": "Trouver des pièces",
       "find.title": "Trouvez la pièce qu'il vous faut",
@@ -258,6 +262,10 @@
       "trust.3.s": "دعم ما بعد البيع",
       "trust.4.t": "سعر الجملة حتى لقطعة واحدة",
       "trust.4.s": "حتى لقطعة واحدة",
+      /* product video */
+      "video.kicker": "فيديو المنتجات",
+      "video.title": "منتجاتنا المتوفرة في المخزون",
+      "video.lead": "مضخات مياه، شدادات سير، بكرات وسيطة، فحمات فرامل، صرر عجلات، كويلات إشعال، علب دركسون والمزيد — جودة OE، جاهزة للشحن من قوانغتشو.",
       /* find parts */
       "find.kicker": "البحث عن قطع",
       "find.title": "ابحث عن القطعة التي تحتاجها",
@@ -466,6 +474,10 @@
       "trust.3.s": "Послепродажная поддержка",
       "trust.4.t": "Оптовая цена даже за одну деталь",
       "trust.4.s": "Даже за одну деталь",
+      /* product video */
+      "video.kicker": "Видео продукции",
+      "video.title": "Наша продукция на складе",
+      "video.lead": "Водяные насосы, натяжители ремня, обводные ролики, тормозные колодки, ступицы, катушки зажигания, рулевые рейки и многое другое — качество OE, готово к отправке из Гуанчжоу.",
       /* find parts */
       "find.kicker": "Найти запчасть",
       "find.title": "Найдите нужную запчасть",
