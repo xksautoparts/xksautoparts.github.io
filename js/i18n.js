@@ -56,7 +56,7 @@
       "video.lead": "Pompes à eau, tendeurs de courroie, galets enrouleurs, plaquettes de frein, moyeux de roue, bobines d'allumage, crémaillères de direction et plus — qualité OE, prêts à expédier de Guangzhou.",
       "oe.kicker": "Numéros OE",
       "oe.title": "Numéros OE populaires",
-      "oe.lead": "Parcourez 200 pièces populaires par numéro OE — Toyota, Nissan, Honda, Hyundai, Kia et Mitsubishi. Touchez un numéro OE pour voir la pièce et demander un devis sur WhatsApp.",
+      "oe.lead": "Parcourez 2 097 pièces par numéro OE, 31 marques — Toyota, Nissan, Hyundai, Kia, Mitsubishi, Honda et plus. Touchez un numéro OE pour voir la pièce et demander un devis sur WhatsApp.",
       "oe.button": "Parcourir les numéros OE",
       /* find parts */
       "find.kicker": "Trouver des pièces",
@@ -272,7 +272,7 @@
       "video.lead": "مضخات مياه، شدادات سير، بكرات وسيطة، فحمات فرامل، صرر عجلات، كويلات إشعال، علب دركسون والمزيد — جودة OE، جاهزة للشحن من قوانغتشو.",
       "oe.kicker": "أرقام OE",
       "oe.title": "أرقام OE الشائعة",
-      "oe.lead": "تصفح 200 قطعة شائعة برقم OE — تويوتا ونيسان وهوندا وهيونداي وكيا وميتسوبيشي. اضغط رقم OE لرؤية القطعة وطلب السعر عبر واتساب.",
+      "oe.lead": "تصفح 2,097 قطعة برقم OE عبر 31 علامة — تويوتا ونيسان وهيونداي وكيا وميتسوبيشي وهوندا والمزيد. اضغط رقم OE لرؤية القطعة وطلب السعر عبر واتساب.",
       "oe.button": "تصفح أرقام OE",
       /* find parts */
       "find.kicker": "البحث عن قطع",
@@ -488,7 +488,7 @@
       "video.lead": "Водяные насосы, натяжители ремня, обводные ролики, тормозные колодки, ступицы, катушки зажигания, рулевые рейки и многое другое — качество OE, готово к отправке из Гуанчжоу.",
       "oe.kicker": "Номера OE",
       "oe.title": "Популярные номера OE",
-      "oe.lead": "Просмотрите 200 популярных запчастей по номеру OE — Toyota, Nissan, Honda, Hyundai, Kia и Mitsubishi. Нажмите номер OE, чтобы увидеть деталь и запросить цену в WhatsApp.",
+      "oe.lead": "Просмотрите 2 097 запчастей по номеру OE, 31 бренд — Toyota, Nissan, Hyundai, Kia, Mitsubishi, Honda и другие. Нажмите номер OE, чтобы увидеть деталь и запросить цену в WhatsApp.",
       "oe.button": "Смотреть номера OE",
       /* find parts */
       "find.kicker": "Найти запчасть",
