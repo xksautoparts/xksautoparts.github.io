@@ -1,0 +1,19 @@
+name: unpack-parts
+on:
+  push:
+    paths: ['parts-bundle-all.zip']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o parts-bundle-all.zip
+          rm parts-bundle-all.zip .github/workflows/unpack.yml
+          git config user.name "xksautoparts"
+          git config user.email "shawnxksautoparts@gmail.com"
+          git add -A
+          git commit -m "Expand OE pages to 2097, update homepage OE section"
+          git push
